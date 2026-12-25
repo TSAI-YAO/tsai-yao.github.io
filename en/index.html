@@ -306,6 +306,7 @@ body.en .grants li{grid-template-columns:110px minmax(0,1fr)}
 .tx span{font-size:14px;line-height:1.75;color:var(--mute);display:block}
 @media(max-width:800px){.tp li{grid-template-columns:1fr;gap:2px}.tp span{text-align:left}.tx{grid-template-columns:1fr}}
 @media print{.tp li{break-inside:avoid}.tx{display:block}.tx div{border-bottom:1px solid #ccc}}
+.tp b .live{color:#fff;font-size:11.5px;text-align:left;vertical-align:2px;white-space:nowrap}
 </style>
 </head>
 <body class="en">
@@ -342,7 +343,7 @@ body.en .grants li{grid-template-columns:110px minmax(0,1fr)}
   <div><b>5</b><span>Papers cited 100+ times</span></div>
   <div><b>7</b><span>NSTC grants since 2021</span></div>
   <div><b>4</b><span>Invention patents</span></div>
-  <div><b>6</b><span>Teaching practice grants</span></div>
+  <div><b>8</b><span>Teaching practice grants</span></div>
  </div>
 </section>
 
@@ -547,24 +548,26 @@ body.en .grants li{grid-template-columns:110px minmax(0,1fr)}
 
 <section class="sec" id="teaching">
  <div class="wrap">
-  <header class="sh"><span class="idx">VII</span><div><h2>Teaching</h2><p>Courses</p></div><p class="sh-note">Outcome-based, problem-based course design (OBE × PBL), with industry co-teaching and field visits. Six Ministry of Education teaching practice research grants as principal investigator.</p></header>
+  <header class="sh"><span class="idx">VII</span><div><h2>Teaching</h2><p>Courses</p></div><p class="sh-note">Outcome-based, problem-based course design (OBE × PBL), with industry co-teaching and field visits. Eight Ministry of Education teaching practice research grants as principal investigator.</p></header>
   <ul class="courses" id="courselist"></ul>
 
   <h3 class="sub">Teaching practice research grants</h3>
   <ol class="tp">
+   <li><time>2026–27</time><b>The peanut value chain from field to lab: local produce in PBL for food analysis　<span class="live">Ongoing</span></b><span>Food Analysis and Laboratory</span></li>
    <li><time>2025–26</time><b>Food fermentation from traditional techniques to sustainable innovation, combining OBE and PBL</b><span>Food Fermentation</span></li>
    <li><time>2024–25</time><b>Food safety at the core: dual PBL and OBE learning in Food Analysis and Laboratory</b><span>Food Analysis and Laboratory</span></li>
    <li><time>2023–24</time><b>PBL-STEAM in food fermentation, focused on sustainable use of agricultural by-products</b><span>Food Fermentation</span></li>
    <li><time>2022–23</time><b>Environmental monitoring scenarios in the post-pandemic microbiology laboratory</b><span>Microbiology Laboratory</span></li>
-   <li><time>2020–21</time><b>Diverse teaching practice with medicinal and edible fungi in food microbiology labs</b><span>Food Microbiology Laboratory</span></li>
-   <li><time>2019–20</time><b>Food processing course</b><span>Food Processing</span></li>
+   <li><time>2021–22</time><b>Bringing food safety field settings into the food microbiology laboratory</b><span>Food Microbiology Lab · Asia University</span></li>
+   <li><time>2020–21</time><b>Diverse teaching practice with medicinal and edible fungi in food microbiology labs</b><span>Food Microbiology Lab · Asia University</span></li>
+   <li><time>2019–20</time><b>Edible mushrooms in a localized, hands-on food processing course</b><span>Food Processing · Asia University</span></li>
   </ol>
-  <p class="tp-note">All projects funded by the Ministry of Education Teaching Practice Research Program, with Prof. Tsai as principal investigator.</p>
+  <p class="tp-note">All projects funded by the Ministry of Education Teaching Practice Research Program, with Prof. Tsai as principal investigator. Projects from 2019 to 2022 were carried out at Asia University.</p>
 
   <h3 class="sub">Course innovation and service</h3>
   <div class="tx">
    <div><i>Innovative course grant · Fall 2026</i><b>Biotechnology in a bottle of oil</b><span>Introduction to Biotechnology starts from everyday cooking oil, moving from product labels and test data to biosensors, with live digital quizzes, an industry lecture and a visit to a local farmers' association.</span></div>
-   <div><i>Local food PBL</i><b>Beigang peanut analysis</b><span>In Food Analysis and Laboratory, student teams analyze fatty acids and other components of Beigang peanuts, from sample preparation to data interpretation.</span></div>
+   <div><i>Local food PBL · 2026–27 teaching grant</i><b>Peanuts from field to lab</b><span>In Food Analysis and Laboratory, student teams analyze fatty acids and other components of Beigang peanuts, from sample preparation to data interpretation.</span></div>
    <div><i>Mentoring and service</i><b>9 master's theses · 16 journal reviews</b><span>Supervised 9 master's theses since 2021, and reviewed for 8 international journals in the past two years, including LWT, Scientific Reports and Fitoterapia.</span></div>
   </div>
  </div>
@@ -678,10 +681,10 @@ const grants=[
  ['MOST','Fermentation to enhance key secondary metabolites of Taiwanofungus salmoneus','MOST 110-2221-E-150-044-MY2 · 2021/08–2023/07',0],
  ['MOST','Silage feed from spent mushroom substrate (industry project, technology transferred)','MOST 107-2622-E-468-001-CC3 · 2018/06–2021/05 · Asia University',0],
  ['NSC','Research project leading to a patent on lovastatin enrichment in oyster mushroom','NSC 102-2221-E-468-012 · Asia University',0],
- ['MOE','Teaching practice research grants, 6 projects: food fermentation, food analysis, microbiology lab and food processing courses','Academic years 2019, 2020 and 2022–2025',0],
+ ['MOE','Teaching practice research grants, 8 projects: food fermentation, food analysis, microbiology lab and food processing courses','Academic years 2019–2026',1],
  ['NSTC','Undergraduate research grants, 4 projects','2022, 2025 and 2026',0]
 ];
-document.getElementById('grantlist').innerHTML=grants.map(([a,t,m,live])=>`<li><b>${a}</b><div><span class="gt">${t}</span><span class="gm">${m}${live?'　<span class="live">執行中</span>':''}</span></div></li>`).join('');
+document.getElementById('grantlist').innerHTML=grants.map(([a,t,m,live])=>`<li><b>${a}</b><div><span class="gt">${t}</span><span class="gm">${m}${live?'　<span class="live">Ongoing</span>':''}</span></div></li>`).join('');
 
 const courses=[
 ['Food Fermentation','Fermentation principles and product making, built around the journey of a soybean (OBE × PBL).'],
