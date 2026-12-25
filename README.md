@@ -21,5 +21,5 @@ Settings → Pages → Deploy from a branch → `main` / `(root)`，並勾選 En
 
 - 倉庫為公開狀態，所有檔案與提交紀錄任何人都看得到：不要放入個人證件資料、私人電話、帳號密碼、未公開的計畫內容或學生姓名。
 - 照片上傳前請縮小尺寸並移除 EXIF（含 GPS 定位）。
-- 協助維護者請以 GitHub 帳號加為協作者（Settings → Collaborators），不要共用帳號密碼。
+- 本站由蔡淑瑤教授自行管理；如需他人協助，請以 GitHub 帳號加為協作者（Settings → Collaborators），不要共用帳號密碼。
 - 帳號請開啟兩步驟驗證（2FA）。
