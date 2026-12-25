@@ -5,11 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#10302a">
 <title>專欄文章｜蔡淑瑤 教授</title>
-<meta name="description" content="讀到值得分享的研究，用幾段話說清楚它在講什麼、跟我們的工作有什麼關係。">
+<meta name="description" content="讀到值得分享的研究，摘要重點並附上原文出處。">
 <meta property="og:title" content="專欄文章｜蔡淑瑤 教授">
-<meta property="og:description" content="讀到值得分享的研究，用幾段話說清楚它在講什麼、跟我們的工作有什麼關係。">
+<meta property="og:description" content="讀到值得分享的研究，摘要重點並附上原文出處。">
 <meta property="og:type" content="article">
 <meta property="og:image" content="https://tsai-yao.github.io/img/og-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:url" content="https://tsai-yao.github.io/column/">
 <link rel="canonical" href="https://tsai-yao.github.io/column/">
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -139,7 +142,7 @@ header.mast{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--
 .tools button{font:inherit;font-size:14px;padding:7px 16px;border:1px solid var(--hair);background:transparent;color:var(--ink);border-radius:999px;cursor:pointer}
 .tools button[aria-pressed=true]{background:var(--forest);border-color:var(--forest);color:#fff}
 .tools input{flex:1;min-width:200px;margin-left:auto;font:inherit;font-size:14px;padding:8px 14px;border:1px solid var(--hair);background:#fff;border-radius:999px}
-#publist{max-height:860px;overflow:auto;padding-right:8px;border-top:1px solid var(--ink)}
+#publist{border-top:1px solid var(--ink)}
 .yr{display:grid;grid-template-columns:96px minmax(0,1fr);gap:var(--s3);border-bottom:1px solid var(--hair);padding:var(--s3) 0}
 .yr .y{font:600 26px/1.2 var(--lat);color:var(--gold-deep);position:sticky;top:0}
 .yr ol{list-style:none;margin:0;padding:0;display:grid;gap:var(--s2)}
@@ -355,7 +358,7 @@ header.mast.sc{box-shadow:0 6px 20px rgba(16,48,42,.08)}
  .gt{font-size:16px}
  .yr{grid-template-columns:110px minmax(0,1fr)}
  .yr ol{grid-template-columns:1fr 1fr;column-gap:var(--s5)}
- #publist{max-height:1000px}
+ #publist{}
  .about{grid-template-columns:minmax(0,.75fr) minmax(0,1.6fr);gap:clamp(64px,6vw,120px)}
  .life{grid-auto-rows:clamp(170px,10.5vw,200px)}
  .space{grid-template-rows:repeat(2,clamp(260px,18vw,340px))}
@@ -412,6 +415,102 @@ header.mast.sc{box-shadow:0 6px 20px rgba(16,48,42,.08)}
 .pc-cap,.pcover figcaption{position:absolute;left:0;bottom:0;max-width:100%;padding:6px 12px;background:rgba(14,26,22,.72);color:#fff;font-size:12.5px;line-height:1.5;font-style:normal;letter-spacing:.02em}
 .pc-cap em,.pcover figcaption em{font-style:italic}
 .pcover{position:relative}.pcover img{display:block}
+
+/* v26 polish */
+.theme .key{min-height:104px;justify-content:flex-start}
+.colgrid.few{grid-template-columns:1fr}
+.colgrid.few .pcard{flex-direction:row;align-items:stretch}
+.colgrid.few .pc-img,.colgrid.few .pcard>img{flex:0 0 52%;max-width:52%}
+.colgrid.few .pc-img{aspect-ratio:16/10}.colgrid.few .pc-img img,.colgrid.few .pcard>img{height:100%;width:100%;aspect-ratio:16/10;object-fit:cover}
+.colgrid.few .pc-body{justify-content:center;padding:var(--s4)}
+.colgrid.few .pcard b{font-size:24px}
+@media(max-width:760px){.colgrid.few .pcard{flex-direction:column}.colgrid.few .pc-img,.colgrid.few .pcard>img{max-width:none;flex:none}.colgrid.few .pc-body{padding:var(--s3)}.colgrid.few .pcard b{font-size:19px}}
+@media(min-width:861px) and (max-width:1100px){.colgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){.colgrid{grid-template-columns:1fr}}
+.pmore{margin:var(--s3) 0 0;text-align:center}
+.pmore button{font:inherit;font-size:15px;padding:10px 24px;border:1px solid var(--ink);background:transparent;color:var(--ink);border-radius:999px;cursor:pointer;transition:background .2s,color .2s}
+.pmore button:hover,.pmore button:focus-visible{background:var(--ink);color:#fff}
+
+/* v26 larger type on computer screens */
+@media(min-width:1100px){
+body{font-size:17.5px}
+.note{font-size:15.5px}
+.draft{font-size:13.5px}
+.who em{font-size:14px}
+.mast nav a{font-size:15px}
+.eyebrow{font-size:14.5px}
+.lede-en{font-size:17.5px}
+.sig span{font-size:16px}
+.ids{font-size:15.5px}
+.hero-img figcaption{font-size:14.5px}
+.nums span{font-size:15.5px}
+.sh h2+p{font-size:17.5px}
+.sh-note{font-size:16.5px}
+.step{font-size:15.5px}
+.facts li{font-size:16.5px}
+.key span{font-size:15.5px}
+.partners span{font-size:15px}
+.theme::before{font-size:16.5px}
+.theme h4 i{font-size:15px}
+.theme p{font-size:16px}
+.theme .key span{font-size:13.5px}
+.tools button{font-size:15.5px}
+.tools input{font-size:15.5px}
+.pub .t{font-size:17px}
+.pub .k{font-size:13px}
+.pub .a{font-size:15px}
+.pub .j{font-size:15px}
+.grants li>b{font-size:14.5px}
+.gt{font-size:17px}
+.gm{font-size:14.5px}
+.live{font-size:13px}
+.svc li::before{font-size:16.5px}
+.btn{font-size:16.5px}
+.space figcaption,.myc figcaption,.life figcaption{font-size:13.5px}
+.kit b{font-size:18.5px}
+.kit span{font-size:15px}
+.stats span{font-size:15.5px}
+.detail dt{font-size:16.5px}
+.detail dd{font-size:16px}
+.tile span{font-size:15.5px}
+.cv dt{font-size:17.5px}
+.cv dd{font-size:16.5px}
+.tags li{font-size:15px}
+.courses span{font-size:15.5px}
+.cgrid div{font-size:16.5px}
+.cgrid b{font-size:13.5px}
+footer{font-size:14.5px}
+.name-en{font-size:18.5px}
+.intro{font-size:18px}
+.mast a.lang{font-size:14.5px}
+body.en{font-size:18px}
+.svc .how{font-size:15.5px}
+.svc .award{font-size:15.5px}
+.fp .fk{font-size:13px}
+.fp b{font-size:18.5px}
+.fp i{font-size:14.5px}
+.kit em.soon{font-size:13px}
+.tp time{font-size:16.5px}
+.tp b{font-size:18px}
+.tp span{font-size:15px}
+.tp-note{font-size:14.5px}
+.tx i{font-size:13.5px}
+.tx span{font-size:15.5px}
+.tp b .live{font-size:13px}
+.skip{font-size:16.5px}
+.pcard time{font-size:14.5px}
+.pcard .pc-body>span{font-size:16.5px}
+.pback a{font-size:16.5px}
+.post time{font-size:15.5px}
+.ptags span{font-size:14.5px}
+.pbody{font-size:19px}
+.pbody figcaption{font-size:15.5px}
+.psrc h2{font-size:18.5px}
+.psrc ul{font-size:17px}
+.pc-cap,.pcover figcaption{font-size:13.5px}
+.pmore button{font-size:16.5px}
+}
+@media(min-width:1100px) and (max-width:1300px){body.en .mast nav a{font-size:14px}body.en .who em{display:none}}
 </style>
 </head>
 <body class="colpage">
@@ -423,8 +522,8 @@ header.mast.sc{box-shadow:0 6px 20px rgba(16,48,42,.08)}
 </div></header>
 <main id="main" class="sec">
  <div class="wrap">
-  <header class="sh"><span class="idx">VIII</span><div><h1 class="h2">專欄文章</h1><p>Column</p></div><p class="sh-note">讀到值得分享的研究，用幾段話說清楚它在講什麼、跟我們的工作有什麼關係。</p></header>
-  <div class="colgrid"><a class="pcard" href="oyster-mushroom-memory.html"><span class="pc-img"><img src="../img/myc-king.jpg" alt="杏鮑菇子實體" loading="lazy" decoding="async"><em class="pc-cap">照片為杏鮑菇（<em>Pleurotus eryngii</em>），非本研究使用的秀珍菇</em></span><span class="pc-body"><time datetime="2026-12-25">2026.12.25</time><b>論文分享：秀珍菇飲食介入與長者認知（OYSCOG 試驗）</b><span>Cha 等人 2026 年發表於 Food &amp; Function 的 12 週雙盲隨機對照試驗摘要。</span></span></a></div>
+  <header class="sh"><span class="idx">VIII</span><div><h1 class="h2">專欄文章</h1><p>Column</p></div><p class="sh-note">讀到值得分享的研究，摘要重點並附上原文出處。</p></header>
+  <div class="colgrid few"><a class="pcard" href="oyster-mushroom-memory.html"><span class="pc-img"><img src="../img/myc-king.jpg" alt="杏鮑菇子實體" loading="lazy" decoding="async"><em class="pc-cap">照片為杏鮑菇（<em>Pleurotus eryngii</em>），非本研究使用的秀珍菇</em></span><span class="pc-body"><time datetime="2026-12-25">2026.12.25</time><b>論文分享：秀珍菇飲食介入與長者認知（OYSCOG 試驗）</b><span>Cha 等人 2026 年發表於 Food &amp; Function 的 12 週雙盲隨機對照試驗摘要。</span></span></a></div>
  </div>
 </main>
 <footer><div class="wrap"><span>© 2026 蔡淑瑤　Shu-Yao Tsai</span><span>國立虎尾科技大學　保健食品開發實驗室</span></div></footer>
