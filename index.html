@@ -534,6 +534,15 @@ p,li,figcaption,.key span,dd{text-wrap:pretty}
  .mast .who{display:inline-flex;align-items:center;min-height:44px}
  .fk,.k{font-size:12.5px}
 }
+/* v30 grant fold */
+.grants li.gfold{display:block;padding:0}
+.gfold summary{cursor:pointer;list-style:none;padding:var(--s2) 0;font-size:14.5px;color:var(--ink);font-weight:500;display:flex;align-items:center;gap:10px;min-height:44px}
+.gfold summary::-webkit-details-marker{display:none}
+.gfold summary::before{content:"+";display:inline-grid;place-items:center;width:22px;height:22px;border:1px solid var(--hair);border-radius:50%;font-size:14px;line-height:1;color:var(--mute);flex:0 0 22px}
+.gfold details[open] summary::before{content:"−"}
+.gfold summary:hover{color:var(--accent,var(--ink))}
+.grants.early{border-top:1px solid var(--hair)}
+.grants.early li:last-child{border-bottom:0}
 </style>
 </head>
 <body>
@@ -573,7 +582,7 @@ p,li,figcaption,.key span,dd{text-wrap:pretty}
  <div class="wrap">
   <div><b>56</b><span>SCI 期刊論文</span></div>
   <div><b>5</b><span>被引逾百次論文</span></div>
-  <div><b>7</b><span>國科會計畫（2021 起）</span></div>
+  <div><b>18</b><span>國科會計畫，累計 30 個年度（2007 起）</span></div>
   <div><b>4</b><span>發明專利</span></div>
   <div><b>8</b><span>教學實踐計畫</span></div>
  </div>
@@ -930,12 +939,25 @@ const grants=[
  ['國科會','側耳菇屬提升微活性物質的發酵策略及功效評估','NSTC 112-2320-B-150-001 · 2023/08–2024/07',0],
  ['產學合作','經微生物發酵之高值豆渣產品開發及應用（中港興食品）','2020 亞洲大學產學合作起；2025 延續為高教深耕 365 產業輔導（第 III 期）',0],
  ['科技部','發酵轉化提升食藥用菇－香杉芝的二次代謝關鍵成分','MOST 110-2221-E-150-044-MY2 · 2021/08–2023/07',0],
- ['科技部','菇類廢棄基質料之青貯料開發（產學合作，已技術移轉）','MOST 107-2622-E-468-001-CC3 · 2018/06–2021/05 · 亞洲大學',0],
- ['國科會','專題研究計畫（成果：日本蠔菇 lovastatin 增量發明專利）','NSC 102-2221-E-468-012 · 亞洲大學',0],
+ ['科技部','增益發酵技術提高菇類麥角硫因和麩胱甘肽雙重含量及功效評估','MOST 108-2320-B-468-001-MY3 · 2019/08–2022/07',0],
  ['教育部','教學實踐研究計畫 8 件：食品發酵、食品分析、微生物實驗與食品加工課程','108–115 學年度',1],
  ['國科會','大專學生研究計畫 4 件','111、114、115 年度',0]
 ];
-document.getElementById('grantlist').innerHTML=grants.map(([a,t,m,live])=>`<li><b>${a}</b><div><span class="gt">${t}</span><span class="gm">${m}${live?'　<span class="live">執行中</span>':''}</span></div></li>`).join('');
+const early=[
+ ['科技部產學','菇類再生循環基質用於青貯料開發（產學合作，已技術移轉）','MOST 107-2622-E-468-001-CC3 · 2018/06–2019/05',0],
+ ['科技部','運用菇類轉化提高農業副產物酚酸含量','MOST 106-2221-E-468-012-MY2 · 2017/08–2019/07',0],
+ ['科技部','菇類二次代謝物－洛伐他汀之開發','MOST 106-2320-B-468-002 · 2017/08–2018/07',0],
+ ['科技部','食藥用菇之機能性調味劑開發','MOST 105-2221-E-468-022 · 2016/08–2017/07',0],
+ ['科技部產學','富含超級抗氧化劑之金滑菇栽培技術及其應用','MOST 105-2622-E-468-003-CC3 · 2016/06–2017/05',0],
+ ['科技部','以光轉化技術提升食藥用菇生理活性及其應用','MOST 103-2313-B-468-004 · 2014/08–2015/07',0],
+ ['科技部','以食藥用菇轉化技術提高基質之肌醇含量','MOST 103-2221-E-468-020-MY2 · 2014/08–2016/07',0],
+ ['國科會','食藥用菇具潛力活性物質之開發（成果：日本蠔菇 lovastatin 增量發明專利）','NSC 102-2221-E-468-012 · 2013/08–2014/07',0],
+ ['國科會','以紫外線提高食藥用菇之生理活性及其應用','NSC 98-2313-B-468-004-MY3 · 2009/08–2012/07',0],
+ ['國科會','以食藥用菇提高大豆之生理活性','NSC 96-2313-B-468-002-MY2 · 2007/08–2009/07',0]
+];
+const gli=([a,t,m,live])=>`<li><b>${a}</b><div><span class="gt">${t}</span><span class="gm">${m}${live?'　<span class="live">執行中</span>':''}</span></div></li>`;
+const gl=document.getElementById('grantlist');
+gl.innerHTML=grants.map(gli).join('')+`<li class="gfold"><details><summary>亞洲大學時期國科會、科技部計畫 10 件（2007–2019）</summary><ul class="grants early">${early.map(gli).join('')}</ul></details></li>`;
 
 const courses=[
  ['食品發酵學','以「一粒豆的轉化歷程」串起發酵原理與產品實作，OBE × PBL 設計。'],

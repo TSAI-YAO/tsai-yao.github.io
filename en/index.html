@@ -534,6 +534,15 @@ p,li,figcaption,.key span,dd{text-wrap:pretty}
  .mast .who{display:inline-flex;align-items:center;min-height:44px}
  .fk,.k{font-size:12.5px}
 }
+/* v30 grant fold */
+.grants li.gfold{display:block;padding:0}
+.gfold summary{cursor:pointer;list-style:none;padding:var(--s2) 0;font-size:14.5px;color:var(--ink);font-weight:500;display:flex;align-items:center;gap:10px;min-height:44px}
+.gfold summary::-webkit-details-marker{display:none}
+.gfold summary::before{content:"+";display:inline-grid;place-items:center;width:22px;height:22px;border:1px solid var(--hair);border-radius:50%;font-size:14px;line-height:1;color:var(--mute);flex:0 0 22px}
+.gfold details[open] summary::before{content:"−"}
+.gfold summary:hover{color:var(--accent,var(--ink))}
+.grants.early{border-top:1px solid var(--hair)}
+.grants.early li:last-child{border-bottom:0}
 </style>
 </head>
 <body class="en">
@@ -573,7 +582,7 @@ p,li,figcaption,.key span,dd{text-wrap:pretty}
  <div class="wrap">
   <div><b>56</b><span>SCI journal papers</span></div>
   <div><b>5</b><span>Papers cited 100+ times</span></div>
-  <div><b>7</b><span>NSTC grants since 2021</span></div>
+  <div><b>18</b><span>NSTC grants, 30 funded years since 2007</span></div>
   <div><b>4</b><span>Invention patents</span></div>
   <div><b>8</b><span>Teaching practice grants</span></div>
  </div>
@@ -928,12 +937,25 @@ const grants=[
  ['NSTC','Fermentation strategies to enhance bioactive compounds in Pleurotus and efficacy evaluation','NSTC 112-2320-B-150-001 · 2023/08–2024/07',0],
  ['Industry','High-value okara products by microbial fermentation (with a soy food company)','Since 2020; continued in 2025 as a Higher Education Sprout industry mentoring project',0],
  ['MOST','Fermentation to enhance key secondary metabolites of Taiwanofungus salmoneus','MOST 110-2221-E-150-044-MY2 · 2021/08–2023/07',0],
- ['MOST','Silage feed from spent mushroom substrate (industry project, technology transferred)','MOST 107-2622-E-468-001-CC3 · 2018/06–2021/05 · Asia University',0],
- ['NSC','Research project leading to a patent on lovastatin enrichment in oyster mushroom','NSC 102-2221-E-468-012 · Asia University',0],
+ ['MOST','Enhanced fermentation to raise both ergothioneine and glutathione in mushrooms, with efficacy evaluation','MOST 108-2320-B-468-001-MY3 · 2019/08–2022/07',0],
  ['MOE','Teaching practice research grants, 8 projects: food fermentation, food analysis, microbiology lab and food processing courses','Academic years 2019–2026',1],
  ['NSTC','Undergraduate research grants, 4 projects','2022, 2025 and 2026',0]
 ];
-document.getElementById('grantlist').innerHTML=grants.map(([a,t,m,live])=>`<li><b>${a}</b><div><span class="gt">${t}</span><span class="gm">${m}${live?'　<span class="live">Ongoing</span>':''}</span></div></li>`).join('');
+const early=[
+ ['MOST Industry','Silage feed from recycled spent mushroom substrate (industry project, technology transferred)','MOST 107-2622-E-468-001-CC3 · 2018/06–2019/05',0],
+ ['MOST','Mushroom bioconversion to increase phenolic acids in agricultural by-products','MOST 106-2221-E-468-012-MY2 · 2017/08–2019/07',0],
+ ['MOST','Development of lovastatin, a secondary metabolite of mushrooms','MOST 106-2320-B-468-002 · 2017/08–2018/07',0],
+ ['MOST','Functional seasonings from culinary-medicinal mushrooms','MOST 105-2221-E-468-022 · 2016/08–2017/07',0],
+ ['MOST Industry','Cultivation technology and applications of golden enoki (Flammulina velutipes) rich in super-antioxidants','MOST 105-2622-E-468-003-CC3 · 2016/06–2017/05',0],
+ ['MOST','Photoconversion to enhance the bioactivity of culinary-medicinal mushrooms and its applications','MOST 103-2313-B-468-004 · 2014/08–2015/07',0],
+ ['MOST','Mushroom bioconversion to raise inositol content in substrates','MOST 103-2221-E-468-020-MY2 · 2014/08–2016/07',0],
+ ['NSC','Potential bioactive compounds from culinary-medicinal mushrooms (led to a patent on lovastatin enrichment in oyster mushroom)','NSC 102-2221-E-468-012 · 2013/08–2014/07',0],
+ ['NSC','UV irradiation to enhance the bioactivity of culinary-medicinal mushrooms and its applications','NSC 98-2313-B-468-004-MY3 · 2009/08–2012/07',0],
+ ['NSC','Culinary-medicinal mushrooms to enhance the bioactivity of soybean','NSC 96-2313-B-468-002-MY2 · 2007/08–2009/07',0]
+];
+const gli=([a,t,m,live])=>`<li><b>${a}</b><div><span class="gt">${t}</span><span class="gm">${m}${live?'　<span class="live">Ongoing</span>':''}</span></div></li>`;
+const gl=document.getElementById('grantlist');
+gl.innerHTML=grants.map(gli).join('')+`<li class="gfold"><details><summary>Earlier NSC and MOST grants at Asia University, 10 projects (2007–2019)</summary><ul class="grants early">${early.map(gli).join('')}</ul></details></li>`;
 
 const courses=[
 ['Food Fermentation','Fermentation principles and product making, built around the journey of a soybean (OBE × PBL).'],
