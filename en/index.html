@@ -79,11 +79,11 @@ header.mast{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--
 /* numbers */
 .nums{background:var(--forest2);color:#f3efe4;border-top:1px solid rgba(231,185,71,.25)}
 .nums .wrap{display:grid;grid-template-columns:repeat(5,1fr)}
-.nums div{padding:var(--s4) var(--s2);border-left:1px solid rgba(255,255,255,.1)}
-.nums div:first-child{border-left:0;padding-left:0}
+.nums .wrap>div{padding:var(--s4) var(--s2);border-left:1px solid rgba(255,255,255,.1);min-width:0}
+.nums .wrap>div:first-child{border-left:0;padding-left:0}
 .nums b{display:block;font:600 clamp(36px,4vw,54px)/1 var(--lat);color:var(--gold2)}
 .nums span{display:block;margin-top:10px;font-size:14px;color:#c9d2cc}
-@media(max-width:760px){.nums .wrap{grid-template-columns:repeat(2,1fr)}.nums div{padding-left:0;border-left:0;border-top:1px solid rgba(255,255,255,.1)}}
+@media(max-width:760px){.nums .wrap{grid-template-columns:repeat(2,1fr)}.nums .wrap>div{padding-left:0;border-left:0;border-top:1px solid rgba(255,255,255,.1)}}
 
 /* sections */
 .sec{padding-block:var(--s6)}
@@ -255,8 +255,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;p
 .mast nav a[aria-current]{border-bottom-color:var(--gold)}
 .ch h3{text-wrap:balance}.hero .lede,.contact h2,.sh-note{text-wrap:pretty}
 /* language switch + English page */
-.mast nav a.lang{margin-left:8px;align-self:center;padding:4px 12px;border:1px solid var(--ink);border-radius:999px;font-size:13px;letter-spacing:.06em}
-.mast nav a.lang:hover{background:var(--forest);color:#fff;border-color:var(--forest)}
+.mast a.lang{flex:none;color:var(--ink);text-decoration:none;margin-left:4px;align-self:center;padding:4px 12px;border:1px solid var(--ink);border-radius:999px;font-size:13px;letter-spacing:.06em}
+.mast a.lang:hover{background:var(--forest);color:#fff;border-color:var(--forest)}
 body.en{--serif:"Literata","Noto Serif TC",serif;font-family:"Literata","Noto Sans TC",serif;font-size:16.5px;line-height:1.7}
 body.en h1,body.en h2,body.en h3,body.en h4{font-weight:600;letter-spacing:-.01em}
 body.en .hero h1.name{font-size:clamp(52px,7vw,100px)}
@@ -338,6 +338,20 @@ header.mast.sc{box-shadow:0 6px 20px rgba(16,48,42,.08)}
 }
 @media(prefers-reduced-motion:reduce){.totop,header.mast{transition:none}}
 @media print{.prog,.totop,.skip{display:none!important}}
+
+/* v21 responsive fixes: nothing clipped or covered at any width */
+.mast nav{min-width:0}
+@media(max-width:1180px){.who em{display:none}.mast nav a{padding:18px 9px;font-size:14px}}
+@media(max-width:900px){.mast .wrap{gap:12px}.mast nav a{padding:18px 7px;font-size:13.5px}.mast a.lang{padding:4px 10px}}
+@media(max-width:600px){.yr .y{position:static;font-size:22px}}
+.nums span{overflow-wrap:anywhere}
+@media(max-width:1000px){.kit{grid-template-columns:repeat(6,1fr)}.kit>div{grid-column:span 2}.kit>div:nth-child(4),.kit>div:nth-child(5){grid-column:span 3}}
+@media(max-width:600px){.kit{grid-template-columns:repeat(2,1fr)}.kit>div,.kit>div:nth-child(4){grid-column:auto}.kit>div:nth-child(5){grid-column:span 2}}
+.courses{grid-template-columns:repeat(4,1fr)}
+@media(max-width:1000px){.courses{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.courses{grid-template-columns:1fr}}
+.fp b,.tp b,.tx b,.courses b{text-wrap:pretty;word-break:normal;overflow-wrap:break-word}
+.totop{border:1px solid rgba(231,185,71,.7)}
 </style>
 </head>
 <body class="en">
@@ -348,8 +362,9 @@ header.mast.sc{box-shadow:0 6px 20px rgba(16,48,42,.08)}
 <header class="mast"><div class="wrap">
  <a class="who" href="#top" aria-label="Shu-Yao Tsai, back to top"><span class="dot" aria-hidden="true"></span>Shu-Yao Tsai<em>Health Food Development Lab</em></a>
  <nav aria-label="Main">
-  <a href="#about">About</a><a href="#story">Story</a><a href="#themes-sec">Research</a><a href="#pubs">Publications</a><a href="#grants">Grants</a><a href="#lab">Lab</a><a href="#teaching">Teaching</a><a href="#contact">Contact</a><a class="lang" href="../index.html" lang="zh-Hant" hreflang="zh-Hant">中文</a>
+  <a href="#about">About</a><a href="#story">Story</a><a href="#themes-sec">Research</a><a href="#pubs">Publications</a><a href="#grants">Grants</a><a href="#lab">Lab</a><a href="#teaching">Teaching</a><a href="#contact">Contact</a>
  </nav>
+ <a class="lang" href="../index.html" lang="zh-Hant" hreflang="zh-Hant">中文</a>
 </div></header>
 
 <section class="hero" id="top">
@@ -740,7 +755,7 @@ if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduc
  const nums=document.querySelectorAll('.nums b');
  const co=new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting)return;co.unobserve(x.target);
   const el=x.target,n=parseInt(el.textContent,10);if(!n)return;const t0=performance.now(),d=1200;
-  const step=t=>{const p=Math.min(1,(t-t0)/d);el.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step)};
+  const step=t=>{const p=Math.max(0,Math.min(1,(t-t0)/d));el.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step)};
   el.textContent='0';requestAnimationFrame(step)}),{threshold:.6});
  nums.forEach(el=>co.observe(el));
 }
@@ -750,6 +765,8 @@ if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduc
  let tk=false;const upd=()=>{tk=false;const h=document.documentElement,y=h.scrollTop||(document.body||{}).scrollTop,m=h.scrollHeight-h.clientHeight;
   if(pg)pg.style.transform='scaleX('+(m>0?Math.min(1,y/m):0)+')';if(hd)hd.classList.toggle('sc',y>8);if(tt)tt.classList.toggle('on',y>900)};
  window.addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(upd)}},{passive:true});upd();
+ const fixHash=()=>{const id=decodeURIComponent(location.hash.slice(1));const el=id&&document.getElementById(id);if(el)el.scrollIntoView()};
+ window.addEventListener('load',()=>{if(location.hash){(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(()=>setTimeout(fixHash,60))}});
  if(nv){const nh=()=>nv.classList.toggle('more',nv.scrollWidth-nv.clientWidth-nv.scrollLeft>6);nv.addEventListener('scroll',nh,{passive:true});window.addEventListener('resize',nh);nh()}
 })();
 }
