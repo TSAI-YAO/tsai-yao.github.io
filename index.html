@@ -290,6 +290,22 @@ body.en .grants li{grid-template-columns:110px minmax(0,1fr)}
  .sh,.ch,.yr li,.grants li{break-inside:avoid}
  .svc{position:static;border:1px solid #999;padding:12pt!important}
 }
+
+/* v18: teaching practice timeline, course innovation cards, coming-soon equipment */
+.kit em.soon{display:block;margin-top:8px;font:600 12px/1.5 var(--sans);color:#8a6a10;background:#f6ecd0;border-radius:3px;padding:4px 7px;font-style:normal}
+.tp{list-style:none;margin:0;padding:0;border-top:1px solid var(--hair)}
+.tp li{display:grid;grid-template-columns:120px 1fr 180px;gap:var(--s2);align-items:baseline;padding:var(--s2) 0;border-bottom:1px solid var(--hair)}
+.tp time{font:900 15px var(--serif);color:#c9961c}
+.tp b{font:700 16.5px/1.55 var(--serif)}
+.tp span{font-size:13.5px;color:var(--mute);text-align:right}
+.tp-note{font-size:13px;color:var(--mute);margin:10px 0 0}
+.tx{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--hair);border:1px solid var(--hair)}
+.tx div{background:var(--paper);padding:var(--s3)}
+.tx i{display:block;font-style:normal;font-size:12.5px;letter-spacing:.06em;color:#c9961c;margin-bottom:8px}
+.tx b{display:block;font:900 18px/1.4 var(--serif);margin-bottom:8px}
+.tx span{font-size:14px;line-height:1.75;color:var(--mute);display:block}
+@media(max-width:800px){.tp li{grid-template-columns:1fr;gap:2px}.tp span{text-align:left}.tx{grid-template-columns:1fr}}
+@media print{.tp li{break-inside:avoid}.tx{display:block}.tx div{border-bottom:1px solid #ccc}}
 </style>
 </head>
 <body>
@@ -457,7 +473,7 @@ body.en .grants li{grid-template-columns:110px minmax(0,1fr)}
     <h3 class="sub">產學服務項目</h3>
     <ol>
      <li>菇類副產物生物轉化：菇渣、豆渣經發酵或酵素轉為機能原料</li>
-     <li>維生素 D₂ 光轉化：脈衝光與 UV-B 照射製程</li>
+     <li>維生素 D₂ 光轉化：脈衝光與 UV-B 照射製程，連續式強脈衝光系統即將建置</li>
      <li>酵素水解與分離：胜肽、幾丁質與幾丁聚醣</li>
      <li>機能成分定量：麥角硫因、多醣、三萜</li>
      <li>功效評估：抗氧化、抗發炎與護膚細胞試驗</li>
@@ -486,7 +502,7 @@ body.en .grants li{grid-template-columns:110px minmax(0,1fr)}
     <div><svg viewBox="0 0 44 44" aria-hidden="true" fill="none" stroke="#c9961c" stroke-width="1.6"><ellipse cx="22" cy="28" rx="18" ry="6"/><path d="M4 28v-6a18 6 0 0 1 36 0v6"/><path d="M14 22q4-3 8 0t8 0" stroke="var(--ink)"/></svg><b>菌種與培養</b><span>菌種保存、太空包固態培養</span></div>
     <div><svg viewBox="0 0 44 44" aria-hidden="true" fill="none" stroke="#c9961c" stroke-width="1.6"><rect x="12" y="8" width="20" height="32" rx="7"/><path d="M14 26h16v6a6 6 0 0 1-6 6h-4a6 6 0 0 1-6-6z" fill="var(--ink)" stroke="none"/><path d="M22 3v5"/></svg><b>發酵槽</b><span>5 L 液態發酵槽放大培養</span></div>
     <div><svg viewBox="0 0 44 44" aria-hidden="true" fill="none" stroke="#c9961c" stroke-width="1.6"><path d="M4 38h36"/><path d="M6 36h8l3-8 3 8h3l3-28 3 28h4l2-10 2 10h3" stroke="var(--ink)"/></svg><b>HPLC</b><span>麥角硫因等成分定量</span></div>
-    <div><svg viewBox="0 0 44 44" aria-hidden="true" fill="none" stroke="#c9961c" stroke-width="1.6"><rect x="6" y="6" width="32" height="10" rx="2"/><path d="M12 20l-3 8M22 20v8M32 20l3 8" stroke="var(--ink)"/><path d="M8 36h28"/></svg><b>脈衝光・UV</b><span>提升維生素 D₂ 與機能成分</span></div>
+    <div><svg viewBox="0 0 44 44" aria-hidden="true" fill="none" stroke="#c9961c" stroke-width="1.6"><rect x="6" y="6" width="32" height="10" rx="2"/><path d="M12 20l-3 8M22 20v8M32 20l3 8" stroke="var(--ink)"/><path d="M8 36h28"/></svg><b>脈衝光・UV</b><span>提升維生素 D₂ 與機能成分</span><em class="soon">即將建置　Xenon RC-800 連續式強脈衝光系統（180–800 nm）</em></div>
     <div><svg viewBox="0 0 44 44" aria-hidden="true" fill="none" stroke="#c9961c" stroke-width="1.6"><path d="M6 38h32M8 38V8"/><path d="M8 30q6 0 9-6t6-12q3 10 7 14t8 4" stroke="var(--ink)"/></svg><b>熱分析</b><span>DSC・TG・TAM 熱安定性與結構分析</span></div>
   </div>
 
@@ -533,8 +549,26 @@ body.en .grants li{grid-template-columns:110px minmax(0,1fr)}
 
 <section class="sec" id="teaching">
  <div class="wrap">
-  <header class="sh"><span class="idx">VII</span><div><h2>教學</h2><p>Teaching</p></div><p class="sh-note">OBE × PBL 課程設計，搭配業界專家協同教學與產業場域參訪；主持教育部教學實踐研究計畫。</p></header>
+  <header class="sh"><span class="idx">VII</span><div><h2>教學</h2><p>Teaching</p></div><p class="sh-note">OBE × PBL 課程設計，搭配業界專家協同教學與產業場域參訪；主持 6 件教育部教學實踐研究計畫。</p></header>
   <ul class="courses" id="courselist"></ul>
+
+  <h3 class="sub">教學實踐研究計畫</h3>
+  <ol class="tp">
+   <li><time>114 學年度</time><b>結合 OBE 與 PBL 的食品發酵課程：從傳統技術到永續創新</b><span>食品發酵學</span></li>
+   <li><time>113 學年度</time><b>以食品安全為核心，結合 PBL 與 OBE 雙學習模式應用於食品分析與實習課程</b><span>食品分析與實習</span></li>
+   <li><time>112 學年度</time><b>PBL-STEAM 融入食品發酵課程，聚焦永續資材運用的教學實踐</b><span>食品發酵學</span></li>
+   <li><time>111 學年度</time><b>後疫情時代以環境監控情境融入微生物實驗課程</b><span>微生物學實驗</span></li>
+   <li><time>109 學年度</time><b>食藥用真菌在食品微生物實驗的多元化教學實踐</b><span>食品微生物實驗</span></li>
+   <li><time>108 學年度</time><b>食品加工課程教學實踐研究</b><span>食品加工</span></li>
+  </ol>
+  <p class="tp-note">以上皆為教育部教學實踐研究計畫，由蔡淑瑤教授主持。</p>
+
+  <h3 class="sub">創新教學與服務</h3>
+  <div class="tx">
+   <div><i>校內創新教學課程・115-1</i><b>從一瓶油看見生物科技</b><span>生物科技概論以日常食用油為起點，從產品標示、檢驗數據到生物感測器，練習用證據下判斷；搭配數位即時評量、業師講座與在地農會參訪。</span></div>
+   <div><i>在地食材 PBL</i><b>北港花生成分分析</b><span>食品分析與實習以北港花生為題，學生分組完成脂肪酸等成分分析，從樣品前處理到數據判讀都親手做。</span></div>
+   <div><i>指導與學術服務</i><b>碩士論文 9 篇・期刊審稿 16 篇</b><span>2021 年起指導 9 篇碩士論文；近兩年為 LWT、Scientific Reports、Fitoterapia 等 8 種國際期刊審稿。</span></div>
+  </div>
  </div>
 </section>
 
@@ -663,7 +697,7 @@ document.getElementById('courselist').innerHTML=courses.map(([t,d])=>`<li><b>${t
 /* v17 motion: fade-in and number counters */
 if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
  document.documentElement.classList.add('rv-on');
- const els=document.querySelectorAll('.sh,.about,.ch,.themes,.feat,.g2,.space,.life,.courses,.cgrid');
+ const els=document.querySelectorAll('.sh,.about,.ch,.themes,.feat,.g2,.space,.life,.courses,.tp,.tx,.cgrid');
  els.forEach(el=>el.classList.add('rv'));
  const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{rootMargin:'0px 0px -8% 0px'});
  els.forEach(el=>io.observe(el));
