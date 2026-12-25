@@ -341,6 +341,7 @@ header.mast.sc{box-shadow:0 6px 20px rgba(16,48,42,.08)}
 
 /* v21 responsive fixes: nothing clipped or covered at any width */
 .mast nav{min-width:0}
+.who{flex:none}
 @media(max-width:1180px){.who em{display:none}.mast nav a{padding:18px 9px;font-size:14px}}
 @media(max-width:900px){.mast .wrap{gap:12px}.mast nav a{padding:18px 7px;font-size:13.5px}.mast a.lang{padding:4px 10px}}
 @media(max-width:600px){.yr .y{position:static;font-size:22px}}
@@ -767,8 +768,9 @@ if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduc
  let tk=false;const upd=()=>{tk=false;const h=document.documentElement,y=h.scrollTop||(document.body||{}).scrollTop,m=h.scrollHeight-h.clientHeight;
   if(pg)pg.style.transform='scaleX('+(m>0?Math.min(1,y/m):0)+')';if(hd)hd.classList.toggle('sc',y>8);if(tt)tt.classList.toggle('on',y>900)};
  window.addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(upd)}},{passive:true});upd();
- const fixHash=()=>{const id=decodeURIComponent(location.hash.slice(1));const el=id&&document.getElementById(id);if(el)el.scrollIntoView()};
- window.addEventListener('load',()=>{if(location.hash){(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(()=>setTimeout(fixHash,60))}});
+ let moved=false;['wheel','touchstart','keydown'].forEach(e=>window.addEventListener(e,()=>{moved=true},{passive:true,once:true}));
+ const fixHash=()=>{const id=decodeURIComponent(location.hash.slice(1));const el=id&&document.getElementById(id);if(el)window.scrollTo({top:el.getBoundingClientRect().top+window.scrollY-72,behavior:'instant'})};
+ window.addEventListener('load',()=>{if(location.hash){(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(()=>{setTimeout(fixHash,60);setTimeout(()=>{if(!moved)fixHash()},900)})}});
  if(nv){const nh=()=>nv.classList.toggle('more',nv.scrollWidth-nv.clientWidth-nv.scrollLeft>6);nv.addEventListener('scroll',nh,{passive:true});window.addEventListener('resize',nh);nh()}
 })();
 }
