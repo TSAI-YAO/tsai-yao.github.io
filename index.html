@@ -97,7 +97,7 @@ header.mast{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--
 .sub{font-size:21px;margin:var(--s5) 0 var(--s3);display:flex;align-items:center;gap:14px}
 .sub::after{content:"";flex:1;height:1px;background:var(--hair)}
 .g2{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:var(--s5)}
-@media(max-width:900px){.g2{grid-template-columns:1fr;gap:var(--s4)}}
+@media(max-width:900px){.g2{grid-template-columns:1fr;gap:var(--s4)}.g2 .svc{order:-1;position:static}}
 
 /* story chapters */
 .ch{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center;padding-block:var(--s5)}
@@ -119,7 +119,7 @@ header.mast{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--
 .facts li:last-child{border-bottom:1px solid var(--hair)}
 .facts li::before{content:"";position:absolute;left:2px;top:20px;width:8px;height:8px;border-radius:50%;border:1.5px solid var(--gold)}
 .key{display:flex;align-items:baseline;gap:14px;margin:var(--s3) 0 0}
-.key b{font:600 30px/1 var(--lat);color:var(--forest);white-space:nowrap}
+.key b{font:600 30px/1 var(--lat);color:var(--forest);white-space:nowrap;flex-shrink:0}
 .key span{font-size:14px;color:var(--mute)}
 .keys{display:grid;gap:4px}
 .partners{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--hair);border:1px solid var(--hair);margin:var(--s3) 0}
@@ -133,8 +133,8 @@ header.mast{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--
 .theme{background:var(--paper2);padding:var(--s3);display:flex;flex-direction:column;counter-increment:th}
 .themes{counter-reset:th}
 .theme::before{content:counter(th,decimal-leading-zero);font:italic 400 15px var(--lat);color:var(--gold-ink);margin-bottom:var(--s2)}
-.theme h4{font-size:19px;margin-bottom:var(--s2)}
-.theme h4 i{display:block;font:italic 400 13.5px var(--lat);color:var(--mute);margin-top:6px;font-weight:400}
+.theme h3{font-size:19px;margin-bottom:var(--s2)}
+.theme h3 i{display:block;font:italic 400 13.5px var(--lat);color:var(--mute);margin-top:6px;font-weight:400}
 .theme p{font-size:14.5px;color:#36423d;line-height:1.75}
 .theme .key{margin-top:auto;padding-top:var(--s2);border-top:1px solid var(--hair);flex-direction:column;gap:6px}
 .theme .key b{font-size:24px}
@@ -456,7 +456,7 @@ body{font-size:17.5px}
 .key span{font-size:15.5px}
 .partners span{font-size:15px}
 .theme::before{font-size:16.5px}
-.theme h4 i{font-size:15px}
+.theme h3 i{font-size:15px}
 .theme p{font-size:16px}
 .theme .key span{font-size:13.5px}
 .tools button{font-size:15.5px}
@@ -519,6 +519,21 @@ body.en{font-size:18px}
 /* v27 photo framing */
 img[src$="lab-hplc.jpg"]{object-position:50% 80%}
 img[src$="lab-room.jpg"]{object-position:50% 70%}
+
+/* v28 designer polish */
+.cjk,.theme h3 i[lang]{font-style:normal}
+.g2 .sub:first-child{margin-top:0}
+@media(min-width:861px){.about .pt{position:sticky;top:100px}}
+h1,h2,h3,h4,.sub{text-wrap:balance}
+p,li,figcaption,.key span,dd{text-wrap:pretty}
+/* v29 engineering polish: crisp photos, finger-sized links */
+.colgrid.few .pc-img,.colgrid.few .pcard>img{flex:0 0 min(44%,460px);max-width:min(44%,460px)}
+@media(max-width:600px){
+ .ids{gap:2px 18px}
+ .ids a{display:inline-block;padding:10px 0}
+ .mast .who{display:inline-flex;align-items:center;min-height:44px}
+ .fk,.k{font-size:12.5px}
+}
 </style>
 </head>
 <body>
@@ -544,6 +559,7 @@ img[src$="lab-room.jpg"]{object-position:50% 70%}
   <div class="ids">
    <a href="https://orcid.org/0000-0001-8436-4626">ORCID</a>
    <a href="https://www.webofscience.com/wos/author/record/JTU-2735-2023">Web of Science</a>
+   <a href="mailto:sytsai@nfu.edu.tw">Email</a>
    <a href="#about">學經歷 →</a>
   </div>
  </div>
@@ -698,7 +714,8 @@ img[src$="lab-room.jpg"]{object-position:50% 70%}
     </ol>
     <p class="how">合作方式　委託檢測・產學合作計畫・技術移轉</p>
     <p class="award">產學合作獲經濟部產業園區管理局<br>114 年度「優良亮點推手」</p>
-    <a class="btn" href="#contact">洽談產學合作</a>
+    <p class="how">合作企業　樂蕈・愛D菇・敬東科技・中港興</p>
+    <a class="btn" href="mailto:sytsai@nfu.edu.tw?subject=%E7%94%A2%E5%AD%B8%E5%90%88%E4%BD%9C%E6%B4%BD%E8%A9%A2">來信洽談產學合作</a>
    </aside>
   </div>
  </div>
@@ -807,7 +824,7 @@ img[src$="lab-room.jpg"]{object-position:50% 70%}
    <div><b>電話</b>05-631-5493</div>
    <div><b>實驗室</b>機械館四樓 保健食品開發實驗室</div>
    <div><b>辦公室</b>機械館四樓 教師休息室</div>
-   <div><b>地址</b>632301 雲林縣虎尾鎮文化路 64 號</div>
+   <div><b>地址</b>632301 雲林縣虎尾鎮文化路 64 號　國立虎尾科技大學</div>
   </div>
  </div>
 </section>
@@ -826,7 +843,7 @@ const themes=[
  ['細胞功效驗證','Cell-based bioassays','以 RAW 264.7 巨噬細胞、Caco-2 腸道細胞與 HaCaT、WS1 皮膚細胞，驗證抗發炎、抗氧化與皮膚保護作用。','',''],
  ['天然保鮮與永續應用','Food safety · sustainability','花生皮萃取物延長洋菇貨架壽命、電解次氯酸水抑菌動力學、植物油絕緣油與校園溫室氣體盤查。','','']
 ];
-document.getElementById('themes').innerHTML=themes.map(([t,e,d,k,kd])=>`<div class="theme"><h4>${t}<i>${e}</i></h4><p>${d}</p>${k?`<div class="key"><b>${k}</b><span>${kd}</span></div>`:''}</div>`).join('');
+document.getElementById('themes').innerHTML=themes.map(([t,e,d,k,kd])=>`<div class="theme"><h3>${t}<i>${e}</i></h3><p>${d}</p>${k?`<div class="key"><b>${k}</b><span>${kd}</span></div>`:''}</div>`).join('');
 
 const pubs=[
  {y:2026,k:'j',au:'ME, T.-W. Hsieh, M. Huang, C.-P. Lin',t:'Biomass-derived ester-rich insulating fluids from soybean and canola oils: Route-specific synthesis and preliminary performance screening',j:'Biomass',v:'6(4), 48',d:'10.3390/biomass6040048',tag:'ESCI'},
@@ -880,6 +897,10 @@ const pubs=[
 
 const kn={j:'',c:'研討會',p:'專利'};
 let filt='all',showAll=false;const RECENT=new Date().getFullYear()-(matchMedia('(max-width:600px)').matches?1:4);
+const LATG='(?:Antrodia|Cordyceps|Pleurotus|Taiwanofungus|Xylaria|Ganoderma|Grifola|Flammulina|Tremella|Saccharomyces|Rhodotorula|Lactobacillus|Glossogyne|Agrocybe|Agaricus|Phellinus|Termitomyces|Monascus)(?: (?:militaris|salmoneus|salmonea|fuciformis|eryngii|citrinopileatus|frondosa|velutipes|plantarum|neonigripes|cerevisiae|mucilaginosa|tenuifolia|tsugae|cylindracea|bisporus|camphorata))?|P\\. gingivalis';
+const LAT1=new RegExp('\\b(?:'+LATG+')\\b');
+function latin(root){if(!root)return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),ns=[];let n;while((n=w.nextNode()))if(LAT1.test(n.data)&&!n.parentElement.closest('i,em,script,style'))ns.push(n);
+ ns.forEach(t=>{const f=document.createDocumentFragment();t.data.split(new RegExp('\\b('+LATG+')\\b')).forEach((s,i)=>{if(!s)return;if(i%2){const e=document.createElement('i');e.textContent=s;f.appendChild(e)}else f.appendChild(document.createTextNode(s))});t.replaceWith(f)})}
 const list=document.getElementById('publist'),q=document.getElementById('q');
 function draw(){
  const s=q.value.trim().toLowerCase();
@@ -893,6 +914,7 @@ function draw(){
   const doi=p.d?` <a href="https://doi.org/${esc(p.d)}">doi:${esc(p.d)}</a>`:'';
   const k=p.k==='j'?esc(p.tag):esc(p.tag);
   return `<li class="pub"><div class="t">${esc(p.t)}<span class="k">${k}</span></div><div class="a">${au}</div><div class="j"><i>${esc(p.j)}</i>, ${esc(p.v)}.${doi}</div></li>`}).join('')}</ol></div>`).join('')+(hidden?`<p class="pmore"><button type="button" data-more="1">展開全部著作（另有 ${hidden} 筆較早期）</button></p>`:(showAll&&filt==='all'&&!s?`<p class="pmore"><button type="button" data-more="0">收合</button></p>`:'')):'<p class="small">沒有符合的項目。</p>';
+ latin(list);
 }
 document.querySelectorAll('.tools button').forEach(b=>b.addEventListener('click',()=>{filt=b.dataset.f;document.querySelectorAll('.tools button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()}));
 q.addEventListener('input',draw);
@@ -923,6 +945,7 @@ const courses=[
  ['生命科學探索','通識性生命科學課程。']
 ];
 document.getElementById('courselist').innerHTML=courses.map(([t,d])=>`<li><b>${t}</b><span>${d}</span></li>`).join('');
+document.querySelectorAll('#story,#themes,#grantlist,.feat,#lab').forEach(latin);
 
 /* v17 motion: fade-in and number counters */
 if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){

@@ -97,7 +97,7 @@ header.mast{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--
 .sub{font-size:21px;margin:var(--s5) 0 var(--s3);display:flex;align-items:center;gap:14px}
 .sub::after{content:"";flex:1;height:1px;background:var(--hair)}
 .g2{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:var(--s5)}
-@media(max-width:900px){.g2{grid-template-columns:1fr;gap:var(--s4)}}
+@media(max-width:900px){.g2{grid-template-columns:1fr;gap:var(--s4)}.g2 .svc{order:-1;position:static}}
 
 /* story chapters */
 .ch{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center;padding-block:var(--s5)}
@@ -119,7 +119,7 @@ header.mast{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--
 .facts li:last-child{border-bottom:1px solid var(--hair)}
 .facts li::before{content:"";position:absolute;left:2px;top:20px;width:8px;height:8px;border-radius:50%;border:1.5px solid var(--gold)}
 .key{display:flex;align-items:baseline;gap:14px;margin:var(--s3) 0 0}
-.key b{font:600 30px/1 var(--lat);color:var(--forest);white-space:nowrap}
+.key b{font:600 30px/1 var(--lat);color:var(--forest);white-space:nowrap;flex-shrink:0}
 .key span{font-size:14px;color:var(--mute)}
 .keys{display:grid;gap:4px}
 .partners{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--hair);border:1px solid var(--hair);margin:var(--s3) 0}
@@ -133,8 +133,8 @@ header.mast{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--
 .theme{background:var(--paper2);padding:var(--s3);display:flex;flex-direction:column;counter-increment:th}
 .themes{counter-reset:th}
 .theme::before{content:counter(th,decimal-leading-zero);font:italic 400 15px var(--lat);color:var(--gold-ink);margin-bottom:var(--s2)}
-.theme h4{font-size:19px;margin-bottom:var(--s2)}
-.theme h4 i{display:block;font:italic 400 13.5px var(--lat);color:var(--mute);margin-top:6px;font-weight:400}
+.theme h3{font-size:19px;margin-bottom:var(--s2)}
+.theme h3 i{display:block;font:italic 400 13.5px var(--lat);color:var(--mute);margin-top:6px;font-weight:400}
 .theme p{font-size:14.5px;color:#36423d;line-height:1.75}
 .theme .key{margin-top:auto;padding-top:var(--s2);border-top:1px solid var(--hair);flex-direction:column;gap:6px}
 .theme .key b{font-size:24px}
@@ -456,7 +456,7 @@ body{font-size:17.5px}
 .key span{font-size:15.5px}
 .partners span{font-size:15px}
 .theme::before{font-size:16.5px}
-.theme h4 i{font-size:15px}
+.theme h3 i{font-size:15px}
 .theme p{font-size:16px}
 .theme .key span{font-size:13.5px}
 .tools button{font-size:15.5px}
@@ -519,6 +519,21 @@ body.en{font-size:18px}
 /* v27 photo framing */
 img[src$="lab-hplc.jpg"]{object-position:50% 80%}
 img[src$="lab-room.jpg"]{object-position:50% 70%}
+
+/* v28 designer polish */
+.cjk,.theme h3 i[lang]{font-style:normal}
+.g2 .sub:first-child{margin-top:0}
+@media(min-width:861px){.about .pt{position:sticky;top:100px}}
+h1,h2,h3,h4,.sub{text-wrap:balance}
+p,li,figcaption,.key span,dd{text-wrap:pretty}
+/* v29 engineering polish: crisp photos, finger-sized links */
+.colgrid.few .pc-img,.colgrid.few .pcard>img{flex:0 0 min(44%,460px);max-width:min(44%,460px)}
+@media(max-width:600px){
+ .ids{gap:2px 18px}
+ .ids a{display:inline-block;padding:10px 0}
+ .mast .who{display:inline-flex;align-items:center;min-height:44px}
+ .fk,.k{font-size:12.5px}
+}
 </style>
 </head>
 <body class="en">
@@ -529,7 +544,7 @@ img[src$="lab-room.jpg"]{object-position:50% 70%}
 <header class="mast"><div class="wrap">
  <a class="who" href="#top" aria-label="Shu-Yao Tsai, back to top"><span class="dot" aria-hidden="true"></span>Shu-Yao Tsai<em>Health Food Development Lab</em></a>
  <nav aria-label="Main">
-  <a href="#about">About</a><a href="#story">Story</a><a href="#themes-sec">Research</a><a href="#pubs">Publications</a><a href="#grants">Grants</a><a href="#lab">Lab</a><a href="#teaching">Teaching</a><a href="#column">Column</a><a href="#contact">Contact</a>
+  <a href="#about">About</a><a href="#story">Story</a><a href="#themes-sec">Research</a><a href="#pubs">Publications</a><a href="#grants">Industry</a><a href="#lab">Lab</a><a href="#teaching">Teaching</a><a href="#column">Column</a><a href="#contact">Contact</a>
  </nav>
  <a class="lang" href="../index.html" lang="zh-Hant" hreflang="zh-Hant">中文</a>
 </div></header>
@@ -538,12 +553,13 @@ img[src$="lab-room.jpg"]{object-position:50% 70%}
  <div class="hero-text">
   <p class="eyebrow">National Formosa University　·　Department of Environmental Science and Biotechnology</p>
   <h1 class="name">Shu-Yao Tsai<span>Ph.D.</span></h1>
-  <p class="name-en" lang="zh-Hant">蔡淑瑤　Professor</p>
+  <p class="name-en"><span class="cjk" lang="zh-Hant">蔡淑瑤</span>　Professor</p>
   <p class="lede">From a single mushroom to a <span class="hl">functional product</span>.</p>
   <p class="intro">Edible fungi, fermentation biotechnology and food engineering. I lead the Health Food Development Laboratory, where we use fungal fermentation to turn agricultural by-products into functional ingredients, all the way from strain to product.</p>
   <div class="ids">
    <a href="https://orcid.org/0000-0001-8436-4626">ORCID</a>
    <a href="https://www.webofscience.com/wos/author/record/JTU-2735-2023">Web of Science</a>
+   <a href="mailto:sytsai@nfu.edu.tw">Email</a>
    <a href="#about">Profile →</a>
   </div>
  </div>
@@ -698,7 +714,8 @@ img[src$="lab-room.jpg"]{object-position:50% 70%}
     </ol>
     <p class="how">How we work: contract testing · industry–academia projects · technology transfer</p>
     <p class="award">“Outstanding Partner” award for industry collaboration, Industrial Park Administration, Ministry of Economic Affairs (2025)</p>
-    <a class="btn" href="#contact">Discuss a collaboration</a>
+    <p class="how">Partner companies: 樂蕈 · 愛D菇 · 敬東科技 · 中港興</p>
+    <a class="btn" href="mailto:sytsai@nfu.edu.tw?subject=Industry%20collaboration%20inquiry">Email us about a collaboration</a>
    </aside>
   </div>
  </div>
@@ -805,7 +822,7 @@ img[src$="lab-room.jpg"]{object-position:50% 70%}
    <div><b>Phone</b>+886-5-631-5493</div>
    <div><b>Lab</b>Health Food Development Laboratory, 4F, Mechanical Engineering Building</div>
    <div><b>Office</b>Faculty Lounge, 4F, Mechanical Engineering Building</div>
-   <div><b>Address</b>No. 64, Wunhua Rd., Huwei, Yunlin 632301, Taiwan</div>
+   <div><b>Address</b>National Formosa University, No. 64, Wunhua Rd., Huwei, Yunlin 632301, Taiwan</div>
   </div>
  </div>
 </section>
@@ -824,7 +841,7 @@ const themes=[
  ['Cell-based bioassays','細胞功效驗證','RAW 264.7 macrophages, Caco-2 intestinal cells and HaCaT and WS1 skin cells confirm anti-inflammatory, antioxidant and skin-protective activity.','',''],
  ['Natural preservation and sustainability','天然保鮮與永續應用','Peanut-skin extracts extend mushroom shelf life, kinetics of electrolyzed water disinfection, plant-oil transformer fluids and campus greenhouse gas inventory.','','']
 ];
-document.getElementById('themes').innerHTML=themes.map(([t,e,d,k,kd])=>`<div class="theme"><h4>${t}<i lang="zh-Hant">${e}</i></h4><p>${d}</p>${k?`<div class="key"><b>${k}</b><span>${kd}</span></div>`:''}</div>`).join('');
+document.getElementById('themes').innerHTML=themes.map(([t,e,d,k,kd])=>`<div class="theme"><h3>${t}<i lang="zh-Hant">${e}</i></h3><p>${d}</p>${k?`<div class="key"><b>${k}</b><span>${kd}</span></div>`:''}</div>`).join('');
 
 const pubs=[
  {y:2026,k:'j',au:'ME, T.-W. Hsieh, M. Huang, C.-P. Lin',t:'Biomass-derived ester-rich insulating fluids from soybean and canola oils: Route-specific synthesis and preliminary performance screening',j:'Biomass',v:'6(4), 48',d:'10.3390/biomass6040048',tag:'ESCI'},
@@ -878,6 +895,10 @@ const pubs=[
 
 const kn={j:'',c:'Conference',p:'Patent'};
 let filt='all',showAll=false;const RECENT=new Date().getFullYear()-(matchMedia('(max-width:600px)').matches?1:4);
+const LATG='(?:Antrodia|Cordyceps|Pleurotus|Taiwanofungus|Xylaria|Ganoderma|Grifola|Flammulina|Tremella|Saccharomyces|Rhodotorula|Lactobacillus|Glossogyne|Agrocybe|Agaricus|Phellinus|Termitomyces|Monascus)(?: (?:militaris|salmoneus|salmonea|fuciformis|eryngii|citrinopileatus|frondosa|velutipes|plantarum|neonigripes|cerevisiae|mucilaginosa|tenuifolia|tsugae|cylindracea|bisporus|camphorata))?|P\\. gingivalis';
+const LAT1=new RegExp('\\b(?:'+LATG+')\\b');
+function latin(root){if(!root)return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),ns=[];let n;while((n=w.nextNode()))if(LAT1.test(n.data)&&!n.parentElement.closest('i,em,script,style'))ns.push(n);
+ ns.forEach(t=>{const f=document.createDocumentFragment();t.data.split(new RegExp('\\b('+LATG+')\\b')).forEach((s,i)=>{if(!s)return;if(i%2){const e=document.createElement('i');e.textContent=s;f.appendChild(e)}else f.appendChild(document.createTextNode(s))});t.replaceWith(f)})}
 const list=document.getElementById('publist'),q=document.getElementById('q');
 function draw(){
  const s=q.value.trim().toLowerCase();
@@ -891,6 +912,7 @@ function draw(){
   const doi=p.d?` <a href="https://doi.org/${esc(p.d)}">doi:${esc(p.d)}</a>`:'';
   const k=p.k==='j'?esc(p.tag):esc(p.tag);
   return `<li class="pub"><div class="t">${esc(p.t)}<span class="k">${k}</span></div><div class="a">${au}</div><div class="j"><i>${esc(p.j)}</i>, ${esc(p.v)}.${doi}</div></li>`}).join('')}</ol></div>`).join('')+(hidden?`<p class="pmore"><button type="button" data-more="1">Show all publications (${hidden} earlier items)</button></p>`:(showAll&&filt==='all'&&!s?`<p class="pmore"><button type="button" data-more="0">Show fewer</button></p>`:'')):'<p class="small">No matching items.</p>';
+ latin(list);
 }
 document.querySelectorAll('.tools button').forEach(b=>b.addEventListener('click',()=>{filt=b.dataset.f;document.querySelectorAll('.tools button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()}));
 q.addEventListener('input',draw);
@@ -921,6 +943,7 @@ const courses=[
  ['Exploring Life Sciences','General education course in the life sciences.']
 ];
 document.getElementById('courselist').innerHTML=courses.map(([t,d])=>`<li><b>${t}</b><span>${d}</span></li>`).join('');
+document.querySelectorAll('#story,#themes,#grantlist,.feat,#lab').forEach(latin);
 
 /* v17 motion: fade-in and number counters */
 if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
