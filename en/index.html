@@ -10,7 +10,10 @@
 <meta property="og:title" content="Shu-Yao Tsai | From a single mushroom to a functional product">
 <meta property="og:description" content="Health Food Development Laboratory, National Formosa University: turning farm by-products into functional ingredients through fungal fermentation.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://tsai-yao.github.io/img/hero.jpg">
+<meta property="og:image" content="https://tsai-yao.github.io/img/og-card-en.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:url" content="https://tsai-yao.github.io/en/">
 <link rel="canonical" href="https://tsai-yao.github.io/en/">
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -260,6 +263,33 @@ body.en .lede{font-weight:600}
 body.en .sh h2+p,body.en .who em{font-style:italic}
 body.en .cv>div{grid-template-columns:110px minmax(0,1fr)}
 body.en .grants li{grid-template-columns:110px minmax(0,1fr)}
+/* v17: services, selected papers, motion, print */
+.svc .how{margin:0 0 var(--s2);font-size:14px;color:#c9d2cc}
+.svc .award{margin:0 0 var(--s3);padding:12px 14px;border-left:3px solid var(--gold2);background:rgba(255,255,255,.06);font-size:14px;line-height:1.6;color:#f3efe4}
+.feat{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s2);margin:0 0 var(--s5)}
+.fp{display:flex;flex-direction:column;gap:12px;padding:var(--s3);background:#fff;border-top:3px solid var(--gold);color:var(--ink);text-decoration:none;transition:transform .3s ease,box-shadow .3s ease}
+.fp .fk{font-size:12px;letter-spacing:.12em;color:var(--link);font-weight:700}
+.fp b{font:600 17px/1.55 var(--serif);flex:1}
+.fp i{font:italic 400 13px/1.4 var(--lat);color:var(--mute)}
+@media(hover:hover){.fp:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(16,48,42,.12)}}
+@media(max-width:1000px){.feat{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.feat{grid-template-columns:1fr}}
+.rv-on .rv{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv-on .rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv-on .rv{opacity:1;transform:none;transition:none}}
+@media print{
+ .mast,.ids .lang,.tools,#q,.btn,.life,.myc,.kit,.hero-img,.ch-img,.space{display:none!important}
+ body{background:#fff;color:#000;font-size:11pt}
+ .sec,.tint,.hero,.nums,.contact,.svc{background:#fff!important;color:#000!important;padding:12pt 0!important;min-height:0!important}
+ .nums b,.svc .sub,.svc li::before,.contact *{color:#000!important}
+ .hero{display:block}
+ .rv-on .rv{opacity:1!important;transform:none!important}
+ .fp{border:1px solid #999;break-inside:avoid}
+ .feat{grid-template-columns:1fr 1fr}
+ a{color:#000;text-decoration:none}
+ .sh,.ch,.yr li,.grants li{break-inside:avoid}
+ .svc{position:static;border:1px solid #999;padding:12pt!important}
+}
 </style>
 </head>
 <body class="en">
@@ -395,6 +425,14 @@ body.en .grants li{grid-template-columns:110px minmax(0,1fr)}
 <section class="sec tint" id="pubs">
  <div class="wrap">
   <header class="sh"><span class="idx">IV</span><div><h2>Publications &amp; patents</h2><p>Selected works</p></div><p class="sh-note">Journal papers, conference presentations and invention patents. Filter by type or search. ＊ marks corresponding author. Full list on <a href="https://orcid.org/0000-0001-8436-4626">ORCID</a>.</p></header>
+  <h3 class="sub">Selected papers</h3>
+  <div class="feat">
+   <a class="fp" href="https://doi.org/10.1016/j.jfca.2015.02.005"><span class="fk">Vitamin D₂</span><b>UV-B irradiation raises vitamin D₂ in fruit bodies and mycelia of edible mushrooms</b><i>Journal of Food Composition and Analysis · 2015</i></a>
+   <a class="fp" href="https://doi.org/10.3390/pr9071204"><span class="fk">Ergothioneine</span><b>Ergothioneine, ferulic acid and glutathione, alone and combined, against UVB photoaging in skin cells</b><i>Processes · 2021</i></a>
+   <a class="fp" href="https://doi.org/10.1007/s10973-023-12247-5"><span class="fk">Dietary fiber</span><b>Thermal stability of enoki mushroom dietary fiber after autoclaving and enzymatic hydrolysis</b><i>Journal of Thermal Analysis and Calorimetry · 2023</i></a>
+   <a class="fp" href="https://doi.org/10.17113/ftb.55.04.17.5235"><span class="fk">Solid-state fermentation</span><b>UVB irradiation improves solid-state fermentation products of Cordyceps militaris</b><i>Food Technology and Biotechnology · 2017</i></a>
+  </div>
+  <h3 class="sub">Full list</h3>
   <div class="tools" role="toolbar" aria-label="Filter publications">
    <button type="button" data-f="all" aria-pressed="true">All</button>
    <button type="button" data-f="j" aria-pressed="false">Journal</button>
@@ -418,11 +456,15 @@ body.en .grants li{grid-template-columns:110px minmax(0,1fr)}
    <aside class="svc">
     <h3 class="sub">Services for industry</h3>
     <ol>
-     <li>Quantification of functional compounds: ergothioneine, polysaccharides</li>
-     <li>Fermentation process development and scale-up</li>
-     <li>Antioxidant and anti-inflammatory efficacy testing</li>
-     <li>From raw material to product prototype</li>
+     <li>Bioconversion of mushroom by-products: turning spent substrate and okara into functional ingredients by fermentation or enzymes</li>
+     <li>Vitamin D₂ photoconversion by pulsed light and UV-B</li>
+     <li>Enzymatic hydrolysis and separation: peptides, chitin and chitosan</li>
+     <li>Quantification of functional compounds: ergothioneine, polysaccharides, triterpenoids</li>
+     <li>Efficacy testing: antioxidant, anti-inflammatory and skin-cell assays</li>
+     <li>From raw material to prototype: functional foods and cosmetic ingredients</li>
     </ol>
+    <p class="how">How we work: contract testing · industry–academia projects · technology transfer</p>
+    <p class="award">“Outstanding Partner” award for industry collaboration, Industrial Park Administration, Ministry of Economic Affairs (2025)</p>
     <a class="btn" href="#contact">Discuss a collaboration</a>
    </aside>
   </div>
@@ -615,6 +657,22 @@ const courses=[
  ['Exploring Life Sciences','General education course in the life sciences.']
 ];
 document.getElementById('courselist').innerHTML=courses.map(([t,d])=>`<li><b>${t}</b><span>${d}</span></li>`).join('');
+
+/* v17 motion: fade-in and number counters */
+if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ document.documentElement.classList.add('rv-on');
+ const els=document.querySelectorAll('.sh,.about,.ch,.themes,.feat,.g2,.space,.life,.courses,.cgrid');
+ els.forEach(el=>el.classList.add('rv'));
+ const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{rootMargin:'0px 0px -8% 0px'});
+ els.forEach(el=>io.observe(el));
+ setTimeout(()=>{if(!document.querySelector('.rv.in'))els.forEach(el=>el.classList.add('in'))},4000);
+ const nums=document.querySelectorAll('.nums b');
+ const co=new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting)return;co.unobserve(x.target);
+  const el=x.target,n=parseInt(el.textContent,10);if(!n)return;const t0=performance.now(),d=1200;
+  const step=t=>{const p=Math.min(1,(t-t0)/d);el.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step)};
+  el.textContent='0';requestAnimationFrame(step)}),{threshold:.6});
+ nums.forEach(el=>co.observe(el));
+}
 }
 </script>
 </body>
