@@ -353,6 +353,23 @@ header.mast.sc{box-shadow:0 6px 20px rgba(16,48,42,.08)}
 @media(max-width:520px){.courses{grid-template-columns:1fr}}
 .fp b,.tp b,.tx b,.courses b{text-wrap:pretty;word-break:normal;overflow-wrap:break-word}
 .totop{border:1px solid rgba(231,185,71,.7)}
+/* v22 wide screens: use the full width */
+.wrap{max-width:1680px;padding-inline:clamp(20px,5vw,112px)}
+.hero-text{padding-left:calc(max(0px,(100vw - 1680px)/2) + clamp(20px,5vw,112px))}
+@media(min-width:1440px){
+ body{font-size:17px}
+ .cv dd{font-size:16px}
+ .pub .t{font-size:16px}
+ .gt{font-size:16px}
+ .yr{grid-template-columns:110px minmax(0,1fr)}
+ .yr ol{grid-template-columns:1fr 1fr;column-gap:var(--s5)}
+ #publist{max-height:1000px}
+ .about{grid-template-columns:minmax(0,.75fr) minmax(0,1.6fr);gap:clamp(64px,6vw,120px)}
+ .life{grid-auto-rows:clamp(220px,15vw,300px)}
+ .kit div{padding:var(--s4) var(--s3)}
+ .courses li{padding:var(--s4) var(--s3)}
+ .sh-note{max-width:52em}
+}
 </style>
 </head>
 <body>
