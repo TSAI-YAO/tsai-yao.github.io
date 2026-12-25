@@ -365,11 +365,19 @@ header.mast.sc{box-shadow:0 6px 20px rgba(16,48,42,.08)}
  .yr ol{grid-template-columns:1fr 1fr;column-gap:var(--s5)}
  #publist{max-height:1000px}
  .about{grid-template-columns:minmax(0,.75fr) minmax(0,1.6fr);gap:clamp(64px,6vw,120px)}
- .life{grid-auto-rows:clamp(220px,15vw,300px)}
+ .life{grid-auto-rows:clamp(170px,10.5vw,200px)}
+ .space{grid-template-rows:repeat(2,clamp(260px,18vw,340px))}
  .kit div{padding:var(--s4) var(--s3)}
  .courses li{padding:var(--s4) var(--s3)}
  .sh-note{max-width:52em}
 }
+/* v23 courses: no empty cell */
+.courses{grid-template-columns:repeat(6,1fr)}
+.courses li{grid-column:span 2}
+.courses li:nth-child(n+4){grid-column:span 3}
+@media(min-width:1180px){.courses{grid-template-columns:repeat(5,1fr)}.courses li,.courses li:nth-child(n+4){grid-column:auto}}
+@media(max-width:1000px){.courses{grid-template-columns:repeat(2,1fr)}.courses li,.courses li:nth-child(n+4){grid-column:auto}.courses li:last-child:nth-child(odd){grid-column:span 2}}
+@media(max-width:520px){.courses{grid-template-columns:1fr}.courses li:last-child:nth-child(odd){grid-column:auto}}
 </style>
 </head>
 <body>
