@@ -321,10 +321,29 @@ p,li,dd,.sh-note{text-wrap:pretty}
 .skip:focus{left:12px}
 a.fp:focus-visible,a.tile:focus-visible,.who:focus-visible,.mast nav a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 .contact a:focus-visible,.hero a:focus-visible,.svc a:focus-visible{outline-color:var(--gold2)}
+
+/* v20 refinements */
+.prog{position:fixed;top:0;left:0;right:0;height:2px;background:var(--gold2);transform:scaleX(0);transform-origin:0 50%;z-index:20;pointer-events:none}
+header.mast{transition:box-shadow .3s}
+header.mast.sc{box-shadow:0 6px 20px rgba(16,48,42,.08)}
+.totop{position:fixed;right:max(16px,2vw);bottom:max(16px,2vw);width:44px;height:44px;border-radius:50%;background:var(--forest);color:#f3efe4;display:grid;place-items:center;z-index:15;opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .3s,transform .3s,background .2s;box-shadow:0 6px 16px rgba(16,48,42,.25)}
+.totop.on{opacity:1;pointer-events:auto;transform:none}
+.totop:hover{background:var(--forest2)}
+.totop:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.mast nav.more{-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent)}
+@media(hover:hover){
+ .courses li,.tx div,.kit div{transition:background .25s}
+ .courses li:hover,.tx div:hover,.kit div:hover{background:#fffdf8}
+ .tp li b{transition:color .2s}.tp li:hover b{color:var(--forest)}
+}
+@media(prefers-reduced-motion:reduce){.totop,header.mast{transition:none}}
+@media print{.prog,.totop,.skip{display:none!important}}
 </style>
 </head>
 <body class="en">
 <a class="skip" href="#about">Skip to main content</a>
+<div class="prog" aria-hidden="true"></div>
+<a class="totop" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 14l6-6 6 6"/></svg></a>
 
 <header class="mast"><div class="wrap">
  <a class="who" href="#top" aria-label="Shu-Yao Tsai, back to top"><span class="dot" aria-hidden="true"></span>Shu-Yao Tsai<em>Health Food Development Lab</em></a>
@@ -366,7 +385,7 @@ a.fp:focus-visible,a.tile:focus-visible,.who:focus-visible,.mast nav a:focus-vis
  <div class="wrap">
   <header class="sh"><span class="idx">I</span><div><h2>About</h2><p>Profile</p></div><p class="sh-note">Medicinal and edible mushrooms and fermentation at the core: from strain and process to proven function, turning research into real products.</p></header>
   <div class="about">
-   <figure class="pt"><img src="../img/portrait-pro.jpg" alt="Professor Shu-Yao Tsai in a lab coat" width="640" height="800" loading="lazy"></figure>
+   <figure class="pt"><img src="../img/portrait-pro.jpg" alt="Professor Shu-Yao Tsai in a lab coat" width="640" height="800" loading="lazy" decoding="async"></figure>
    <div>
     <dl class="cv">
      <div><dt>Current</dt><dd>Professor, Department of Environmental Science and Biotechnology, National Formosa University (since 2026/08)<br>Principal Investigator, Health Food Development Laboratory</dd></div>
@@ -384,7 +403,7 @@ a.fp:focus-visible,a.tile:focus-visible,.who:focus-visible,.mast nav a:focus-vis
   <header class="sh"><span class="idx">II</span><div><h2>From strain to product</h2><p>Our research story</p></div><p class="sh-note">Every project in the lab follows the same path: find a good strain, scale it up by fermentation, prove it with data, and hand it to industry.</p></header>
 
   <article class="ch">
-   <figure class="ch-img"><img src="../img/ch-strain.jpg" alt="Rows of white jelly mushrooms growing from bottles on a rack" width="960" height="720" loading="lazy"><img class="inset" src="../img/ch-wild.jpg" alt="Wild mushrooms growing on a fallen log" width="480" height="480" loading="lazy"></figure>
+   <figure class="ch-img"><img src="../img/ch-strain.jpg" alt="Rows of white jelly mushrooms growing from bottles on a rack" width="960" height="720" loading="lazy" decoding="async"><img class="inset" src="../img/ch-wild.jpg" alt="Wild mushrooms growing on a fallen log" width="480" height="480" loading="lazy" decoding="async"></figure>
    <div class="ch-text">
     <p class="step"><b>01</b><i>Strain</i></p>
     <h3>It all starts with native Taiwanese fungi.</h3>
@@ -398,7 +417,7 @@ a.fp:focus-visible,a.tile:focus-visible,.who:focus-visible,.mast nav a:focus-vis
   </article>
 
   <article class="ch rev">
-   <figure class="ch-img"><img src="../img/ch-ferm.jpg" alt="Shake flasks of fermentation broth in an incubator" width="960" height="720" loading="lazy"><img class="inset tall" src="../img/bioreactor.jpg" alt="5 L bioreactor" width="600" height="800" loading="lazy"></figure>
+   <figure class="ch-img"><img src="../img/ch-ferm.jpg" alt="Shake flasks of fermentation broth in an incubator" width="960" height="720" loading="lazy" decoding="async"><img class="inset tall" src="../img/bioreactor.jpg" alt="5 L bioreactor" width="600" height="800" loading="lazy" decoding="async"></figure>
    <div class="ch-text">
     <p class="step"><b>02</b><i>Fermentation</i></p>
     <h3>Farm by-products become the growth medium.</h3>
@@ -412,7 +431,7 @@ a.fp:focus-visible,a.tile:focus-visible,.who:focus-visible,.mast nav a:focus-vis
   </article>
 
   <article class="ch">
-   <figure class="ch-img"><img src="../img/ch-analysis.jpg" alt="Instrument room with several HPLC systems and spectrophotometers" width="960" height="720" loading="lazy"><img class="inset tall" src="../img/life-hplc.jpg" alt="A student running HPLC analysis" width="480" height="640" loading="lazy"></figure>
+   <figure class="ch-img"><img src="../img/ch-analysis.jpg" alt="Instrument room with several HPLC systems and spectrophotometers" width="960" height="720" loading="lazy" decoding="async"><img class="inset tall" src="../img/life-hplc.jpg" alt="A student running HPLC analysis" width="480" height="640" loading="lazy" decoding="async"></figure>
    <div class="ch-text">
     <p class="step"><b>03</b><i>Evidence</i></p>
     <h3>Proving that it works, with data.</h3>
@@ -430,7 +449,7 @@ a.fp:focus-visible,a.tile:focus-visible,.who:focus-visible,.mast nav a:focus-vis
   </article>
 
   <article class="ch rev">
-   <figure class="ch-img portrait"><img src="../img/cookie.jpg" alt="Mushroom LAB cookies printed with a mushroom mascot" width="600" height="800" loading="lazy"><img class="inset" src="../img/ch-pack.jpg" alt="Mushroom LAB cookie pack with the mascot in a graduation gown" width="480" height="480" loading="lazy"></figure>
+   <figure class="ch-img portrait"><img src="../img/cookie.jpg" alt="Mushroom LAB cookies printed with a mushroom mascot" width="600" height="800" loading="lazy" decoding="async"><img class="inset" src="../img/ch-pack.jpg" alt="Mushroom LAB cookie pack with the mascot in a graduation gown" width="480" height="480" loading="lazy" decoding="async"></figure>
    <div class="ch-text">
     <p class="step"><b>04</b><i>Product</i></p>
     <h3>Finally, into industry and everyday life.</h3>
@@ -508,9 +527,9 @@ a.fp:focus-visible,a.tile:focus-visible,.who:focus-visible,.mast nav a:focus-vis
   <header class="sh"><span class="idx">VI</span><div><h2>The lab</h2><p>Health Food Development Laboratory</p></div><p class="sh-note">Fourth floor, Mechanical Engineering Building. Students work from strain to product: running experiments, filing patents and presenting abroad.</p></header>
 
   <div class="space">
-   <figure class="big"><img src="../img/lab-bench.jpg" alt="Long lab benches and reagent shelves" width="960" height="720" loading="lazy"><figcaption>Main lab</figcaption></figure>
-   <figure><img src="../img/lab-room.jpg" alt="HPLC and balance workstation in the lab" width="560" height="560" loading="lazy"><figcaption>Chromatography and sample preparation</figcaption></figure>
-   <figure><img src="../img/lab-hplc.jpg" alt="Instrument room with several HPLC systems" width="560" height="560" loading="lazy"><figcaption>Instrument room</figcaption></figure>
+   <figure class="big"><img src="../img/lab-bench.jpg" alt="Long lab benches and reagent shelves" width="960" height="720" loading="lazy" decoding="async"><figcaption>Main lab</figcaption></figure>
+   <figure><img src="../img/lab-room.jpg" alt="HPLC and balance workstation in the lab" width="560" height="560" loading="lazy" decoding="async"><figcaption>Chromatography and sample preparation</figcaption></figure>
+   <figure><img src="../img/lab-hplc.jpg" alt="Instrument room with several HPLC systems" width="560" height="560" loading="lazy" decoding="async"><figcaption>Instrument room</figcaption></figure>
   </div>
 
   <h3 class="sub">Equipment</h3>
@@ -524,9 +543,9 @@ a.fp:focus-visible,a.tile:focus-visible,.who:focus-visible,.mast nav a:focus-vis
 
   <h3 class="sub">Mushroom cultivation</h3>
   <div class="myc">
-   <figure><img src="../img/myc-sparassis.jpg" alt="White jelly mushroom bottles on a rack" width="420" height="420" loading="lazy"><figcaption>White jelly mushroom</figcaption></figure>
-   <figure><img src="../img/myc-king.jpg" alt="King oyster mushrooms" width="420" height="420" loading="lazy"><figcaption>King oyster</figcaption></figure>
-   <figure><img src="../img/myc-jar.jpg" alt="Glass jars filled with white mycelium" width="420" height="420" loading="lazy"><figcaption>Mycelial culture</figcaption></figure>
+   <figure><img src="../img/myc-sparassis.jpg" alt="White jelly mushroom bottles on a rack" width="420" height="420" loading="lazy" decoding="async"><figcaption>White jelly mushroom</figcaption></figure>
+   <figure><img src="../img/myc-king.jpg" alt="King oyster mushrooms" width="420" height="420" loading="lazy" decoding="async"><figcaption>King oyster</figcaption></figure>
+   <figure><img src="../img/myc-jar.jpg" alt="Glass jars filled with white mycelium" width="420" height="420" loading="lazy" decoding="async"><figcaption>Mycelial culture</figcaption></figure>
   </div>
 
   <div class="g2 achieve">
@@ -546,16 +565,16 @@ a.fp:focus-visible,a.tile:focus-visible,.who:focus-visible,.mast nav a:focus-vis
 
   <h3 class="sub">Life in the lab</h3>
   <div class="life">
-   <figure class="w"><img src="../img/life-meal.jpg" alt="Lab members at a group dinner" width="900" height="600" loading="lazy"><figcaption>Lab dinner</figcaption></figure>
-   <figure><img src="../img/life-incubator.jpg" alt="A student checking fermentation flasks" width="480" height="640" loading="lazy"><figcaption>Checking cultures</figcaption></figure>
-   <figure><img src="../img/life-grad.jpg" alt="Professor Tsai with two graduates" width="480" height="640" loading="lazy"><figcaption>Graduation</figcaption></figure>
-   <figure><img src="../img/life-poster2.jpg" alt="Professor Tsai at a conference poster" width="480" height="640" loading="lazy"><figcaption>Poster presentation</figcaption></figure>
-   <figure><img src="../img/team-isnff.jpg" alt="Professor Tsai and students at ISNFF 2026" width="600" height="800" loading="lazy"><figcaption>ISNFF 2026, Malaysia</figcaption></figure>
-   <figure class="w"><img src="../img/life-talk.jpg" alt="Lab members after a community health talk" width="720" height="480" loading="lazy"><figcaption>Community health talk</figcaption></figure>
-   <figure class="w"><img src="../img/team-office.jpg" alt="Professor Tsai with two students" width="800" height="600" loading="lazy"><figcaption>Lab members</figcaption></figure>
-   <figure><img src="../img/g-visit.jpg" alt="Lab visit with an industry partner" width="480" height="640" loading="lazy"><figcaption>Industry visit</figcaption></figure>
-   <figure class="w"><img src="../img/life-intl.jpg" alt="Professor Tsai with international students holding fermentation samples" width="900" height="600" loading="lazy"><figcaption>International students</figcaption></figure>
-   <figure class="w"><img src="../img/life-visit.jpg" alt="Biotechnology students and faculty on an industry visit" width="900" height="600" loading="lazy"><figcaption>Industry visit</figcaption></figure>
+   <figure class="w"><img src="../img/life-meal.jpg" alt="Lab members at a group dinner" width="900" height="600" loading="lazy" decoding="async"><figcaption>Lab dinner</figcaption></figure>
+   <figure><img src="../img/life-incubator.jpg" alt="A student checking fermentation flasks" width="480" height="640" loading="lazy" decoding="async"><figcaption>Checking cultures</figcaption></figure>
+   <figure><img src="../img/life-grad.jpg" alt="Professor Tsai with two graduates" width="480" height="640" loading="lazy" decoding="async"><figcaption>Graduation</figcaption></figure>
+   <figure><img src="../img/life-poster2.jpg" alt="Professor Tsai at a conference poster" width="480" height="640" loading="lazy" decoding="async"><figcaption>Poster presentation</figcaption></figure>
+   <figure><img src="../img/team-isnff.jpg" alt="Professor Tsai and students at ISNFF 2026" width="600" height="800" loading="lazy" decoding="async"><figcaption>ISNFF 2026, Malaysia</figcaption></figure>
+   <figure class="w"><img src="../img/life-talk.jpg" alt="Lab members after a community health talk" width="720" height="480" loading="lazy" decoding="async"><figcaption>Community health talk</figcaption></figure>
+   <figure class="w"><img src="../img/team-office.jpg" alt="Professor Tsai with two students" width="800" height="600" loading="lazy" decoding="async"><figcaption>Lab members</figcaption></figure>
+   <figure><img src="../img/g-visit.jpg" alt="Lab visit with an industry partner" width="480" height="640" loading="lazy" decoding="async"><figcaption>Industry visit</figcaption></figure>
+   <figure class="w"><img src="../img/life-intl.jpg" alt="Professor Tsai with international students holding fermentation samples" width="900" height="600" loading="lazy" decoding="async"><figcaption>International students</figcaption></figure>
+   <figure class="w"><img src="../img/life-visit.jpg" alt="Biotechnology students and faculty on an industry visit" width="900" height="600" loading="lazy" decoding="async"><figcaption>Industry visit</figcaption></figure>
    <a class="tile" href="#contact"><b>Join us</b><span>Undergraduates · Master's students · International students · Industry partners</span><em>Get in touch →</em></a>
   </div>
  </div>
@@ -725,6 +744,14 @@ if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduc
   el.textContent='0';requestAnimationFrame(step)}),{threshold:.6});
  nums.forEach(el=>co.observe(el));
 }
+
+/* v20 refinements: reading progress, header shadow, back-to-top, nav scroll hint */
+(()=>{const pg=document.querySelector('.prog'),hd=document.querySelector('header.mast'),tt=document.querySelector('.totop'),nv=document.querySelector('.mast nav');
+ let tk=false;const upd=()=>{tk=false;const h=document.documentElement,y=h.scrollTop||(document.body||{}).scrollTop,m=h.scrollHeight-h.clientHeight;
+  if(pg)pg.style.transform='scaleX('+(m>0?Math.min(1,y/m):0)+')';if(hd)hd.classList.toggle('sc',y>8);if(tt)tt.classList.toggle('on',y>900)};
+ window.addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(upd)}},{passive:true});upd();
+ if(nv){const nh=()=>nv.classList.toggle('more',nv.scrollWidth-nv.clientWidth-nv.scrollLeft>6);nv.addEventListener('scroll',nh,{passive:true});window.addEventListener('resize',nh);nh()}
+})();
 }
 </script>
 </body>

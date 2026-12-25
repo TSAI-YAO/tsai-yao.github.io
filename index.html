@@ -321,10 +321,29 @@ p,li,dd,.sh-note{text-wrap:pretty}
 .skip:focus{left:12px}
 a.fp:focus-visible,a.tile:focus-visible,.who:focus-visible,.mast nav a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 .contact a:focus-visible,.hero a:focus-visible,.svc a:focus-visible{outline-color:var(--gold2)}
+
+/* v20 refinements */
+.prog{position:fixed;top:0;left:0;right:0;height:2px;background:var(--gold2);transform:scaleX(0);transform-origin:0 50%;z-index:20;pointer-events:none}
+header.mast{transition:box-shadow .3s}
+header.mast.sc{box-shadow:0 6px 20px rgba(16,48,42,.08)}
+.totop{position:fixed;right:max(16px,2vw);bottom:max(16px,2vw);width:44px;height:44px;border-radius:50%;background:var(--forest);color:#f3efe4;display:grid;place-items:center;z-index:15;opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .3s,transform .3s,background .2s;box-shadow:0 6px 16px rgba(16,48,42,.25)}
+.totop.on{opacity:1;pointer-events:auto;transform:none}
+.totop:hover{background:var(--forest2)}
+.totop:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.mast nav.more{-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent)}
+@media(hover:hover){
+ .courses li,.tx div,.kit div{transition:background .25s}
+ .courses li:hover,.tx div:hover,.kit div:hover{background:#fffdf8}
+ .tp li b{transition:color .2s}.tp li:hover b{color:var(--forest)}
+}
+@media(prefers-reduced-motion:reduce){.totop,header.mast{transition:none}}
+@media print{.prog,.totop,.skip{display:none!important}}
 </style>
 </head>
 <body>
 <a class="skip" href="#about">跳到主要內容</a>
+<div class="prog" aria-hidden="true"></div>
+<a class="totop" href="#top" aria-label="回到頁首"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 14l6-6 6 6"/></svg></a>
 
 <header class="mast"><div class="wrap">
  <a class="who" href="#top" aria-label="蔡淑瑤 回到頁首"><span class="dot" aria-hidden="true"></span>蔡淑瑤<em lang="en">Shu-Yao Tsai Lab</em></a>
@@ -366,7 +385,7 @@ a.fp:focus-visible,a.tile:focus-visible,.who:focus-visible,.mast nav a:focus-vis
  <div class="wrap">
   <header class="sh"><span class="idx">I</span><div><h2>個人簡介</h2><p>About</p></div><p class="sh-note">以食藥用菇與發酵為核心，從菌種、製程到功效驗證，讓研究成果成為真正的產品。</p></header>
   <div class="about">
-   <figure class="pt"><img src="img/portrait-pro.jpg" alt="身穿實驗衣的蔡淑瑤教授" width="640" height="800" loading="lazy"></figure>
+   <figure class="pt"><img src="img/portrait-pro.jpg" alt="身穿實驗衣的蔡淑瑤教授" width="640" height="800" loading="lazy" decoding="async"></figure>
    <div>
     <dl class="cv">
      <div><dt>現職</dt><dd>國立虎尾科技大學 環境科學與生物科技系 教授（2026/08 起）<br>保健食品開發實驗室 主持人</dd></div>
@@ -384,7 +403,7 @@ a.fp:focus-visible,a.tile:focus-visible,.who:focus-visible,.mast nav a:focus-vis
   <header class="sh"><span class="idx">II</span><div><h2>研究故事</h2><p>From strain to product</p></div><p class="sh-note">實驗室的每個計畫，都沿著同一條路走：找到好菌種，用發酵放大，用數據驗證，最後交到產業手上。</p></header>
 
   <article class="ch">
-   <figure class="ch-img"><img src="img/ch-strain.jpg" alt="架上一瓶瓶白色玉木耳" width="960" height="720" loading="lazy"><img class="inset" src="img/ch-wild.jpg" alt="長在倒木上的野生菇類" width="480" height="480" loading="lazy"></figure>
+   <figure class="ch-img"><img src="img/ch-strain.jpg" alt="架上一瓶瓶白色玉木耳" width="960" height="720" loading="lazy" decoding="async"><img class="inset" src="img/ch-wild.jpg" alt="長在倒木上的野生菇類" width="480" height="480" loading="lazy" decoding="async"></figure>
    <div class="ch-text">
     <p class="step"><b>01</b>菌種　<i>Strain</i></p>
     <h3>台灣原生真菌，是一切的起點。</h3>
@@ -398,7 +417,7 @@ a.fp:focus-visible,a.tile:focus-visible,.who:focus-visible,.mast nav a:focus-vis
   </article>
 
   <article class="ch rev">
-   <figure class="ch-img"><img src="img/ch-ferm.jpg" alt="培養箱內的液態發酵三角瓶與發酵液" width="960" height="720" loading="lazy"><img class="inset tall" src="img/bioreactor.jpg" alt="5 L 液態發酵槽" width="600" height="800" loading="lazy"></figure>
+   <figure class="ch-img"><img src="img/ch-ferm.jpg" alt="培養箱內的液態發酵三角瓶與發酵液" width="960" height="720" loading="lazy" decoding="async"><img class="inset tall" src="img/bioreactor.jpg" alt="5 L 液態發酵槽" width="600" height="800" loading="lazy" decoding="async"></figure>
    <div class="ch-text">
     <p class="step"><b>02</b>發酵　<i>Fermentation</i></p>
     <h3>把農業副產物，變成菇菌的培養基。</h3>
@@ -412,7 +431,7 @@ a.fp:focus-visible,a.tile:focus-visible,.who:focus-visible,.mast nav a:focus-vis
   </article>
 
   <article class="ch">
-   <figure class="ch-img"><img src="img/ch-analysis.jpg" alt="儀器分析室內的多台 HPLC 與分光光度計" width="960" height="720" loading="lazy"><img class="inset tall" src="img/life-hplc.jpg" alt="學生操作 HPLC 分析" width="480" height="640" loading="lazy"></figure>
+   <figure class="ch-img"><img src="img/ch-analysis.jpg" alt="儀器分析室內的多台 HPLC 與分光光度計" width="960" height="720" loading="lazy" decoding="async"><img class="inset tall" src="img/life-hplc.jpg" alt="學生操作 HPLC 分析" width="480" height="640" loading="lazy" decoding="async"></figure>
    <div class="ch-text">
     <p class="step"><b>03</b>分析與功效　<i>Evidence</i></p>
     <h3>用數據證明，它真的有效。</h3>
@@ -430,7 +449,7 @@ a.fp:focus-visible,a.tile:focus-visible,.who:focus-visible,.mast nav a:focus-vis
   </article>
 
   <article class="ch rev">
-   <figure class="ch-img portrait"><img src="img/cookie.jpg" alt="印有菇類吉祥物的 Mushroom LAB 菇餅" width="600" height="800" loading="lazy"><img class="inset" src="img/ch-pack.jpg" alt="Mushroom LAB 菇餅包裝，菇類吉祥物穿著學士服" width="480" height="480" loading="lazy"></figure>
+   <figure class="ch-img portrait"><img src="img/cookie.jpg" alt="印有菇類吉祥物的 Mushroom LAB 菇餅" width="600" height="800" loading="lazy" decoding="async"><img class="inset" src="img/ch-pack.jpg" alt="Mushroom LAB 菇餅包裝，菇類吉祥物穿著學士服" width="480" height="480" loading="lazy" decoding="async"></figure>
    <div class="ch-text">
     <p class="step"><b>04</b>產品　<i>Product</i></p>
     <h3>最後，走進產業與日常。</h3>
@@ -508,9 +527,9 @@ a.fp:focus-visible,a.tile:focus-visible,.who:focus-visible,.mast nav a:focus-vis
   <header class="sh"><span class="idx">VI</span><div><h2>實驗室</h2><p>The lab</p></div><p class="sh-note">機械館四樓。學生從菌種做到產品：做實驗、申請專利、出國發表。</p></header>
 
   <div class="space">
-   <figure class="big"><img src="img/lab-bench.jpg" alt="保健食品開發實驗室的長實驗桌與試劑架" width="960" height="720" loading="lazy"><figcaption>主實驗區</figcaption></figure>
-   <figure><img src="img/lab-room.jpg" alt="實驗室內的 HPLC 與天平工作區" width="560" height="560" loading="lazy"><figcaption>層析與前處理區</figcaption></figure>
-   <figure><img src="img/lab-hplc.jpg" alt="儀器室內多台 HPLC 與分光光度計" width="560" height="560" loading="lazy"><figcaption>儀器分析室</figcaption></figure>
+   <figure class="big"><img src="img/lab-bench.jpg" alt="保健食品開發實驗室的長實驗桌與試劑架" width="960" height="720" loading="lazy" decoding="async"><figcaption>主實驗區</figcaption></figure>
+   <figure><img src="img/lab-room.jpg" alt="實驗室內的 HPLC 與天平工作區" width="560" height="560" loading="lazy" decoding="async"><figcaption>層析與前處理區</figcaption></figure>
+   <figure><img src="img/lab-hplc.jpg" alt="儀器室內多台 HPLC 與分光光度計" width="560" height="560" loading="lazy" decoding="async"><figcaption>儀器分析室</figcaption></figure>
   </div>
 
   <h3 class="sub">研究設備</h3>
@@ -524,9 +543,9 @@ a.fp:focus-visible,a.tile:focus-visible,.who:focus-visible,.mast nav a:focus-vis
 
   <h3 class="sub">菇菌培養</h3>
   <div class="myc">
-   <figure><img src="img/myc-sparassis.jpg" alt="架上的玉木耳栽培瓶" width="420" height="420" loading="lazy"><figcaption>玉木耳</figcaption></figure>
-   <figure><img src="img/myc-king.jpg" alt="杏鮑菇子實體" width="420" height="420" loading="lazy"><figcaption>杏鮑菇</figcaption></figure>
-   <figure><img src="img/myc-jar.jpg" alt="培養箱內長滿白色菌絲的玻璃瓶" width="420" height="420" loading="lazy"><figcaption>菌絲體培養</figcaption></figure>
+   <figure><img src="img/myc-sparassis.jpg" alt="架上的玉木耳栽培瓶" width="420" height="420" loading="lazy" decoding="async"><figcaption>玉木耳</figcaption></figure>
+   <figure><img src="img/myc-king.jpg" alt="杏鮑菇子實體" width="420" height="420" loading="lazy" decoding="async"><figcaption>杏鮑菇</figcaption></figure>
+   <figure><img src="img/myc-jar.jpg" alt="培養箱內長滿白色菌絲的玻璃瓶" width="420" height="420" loading="lazy" decoding="async"><figcaption>菌絲體培養</figcaption></figure>
   </div>
 
   <div class="g2 achieve">
@@ -546,16 +565,16 @@ a.fp:focus-visible,a.tile:focus-visible,.who:focus-visible,.mast nav a:focus-vis
 
   <h3 class="sub">實驗室日常</h3>
   <div class="life">
-   <figure class="w"><img src="img/life-meal.jpg" alt="實驗室師生聚餐合影" width="900" height="600" loading="lazy"><figcaption>實驗室聚餐</figcaption></figure>
-   <figure><img src="img/life-incubator.jpg" alt="學生在培養箱前觀察發酵三角瓶" width="480" height="640" loading="lazy"><figcaption>觀察發酵培養</figcaption></figure>
-   <figure><img src="img/life-grad.jpg" alt="蔡淑瑤教授與兩位畢業生合影" width="480" height="640" loading="lazy"><figcaption>畢業典禮</figcaption></figure>
-   <figure><img src="img/life-poster2.jpg" alt="蔡淑瑤教授在研討會海報前" width="480" height="640" loading="lazy"><figcaption>研討會海報發表</figcaption></figure>
-   <figure><img src="img/team-isnff.jpg" alt="蔡淑瑤教授與學生在 ISNFF 2026 海報前合影" width="600" height="800" loading="lazy"><figcaption>ISNFF 2026・馬來西亞</figcaption></figure>
-   <figure class="w"><img src="img/life-talk.jpg" alt="師生在社區健康講座後合影" width="720" height="480" loading="lazy"><figcaption>社區健康講座</figcaption></figure>
-   <figure class="w"><img src="img/team-office.jpg" alt="蔡淑瑤教授與兩位學生在研究室門口合影" width="800" height="600" loading="lazy"><figcaption>師生合影</figcaption></figure>
-   <figure><img src="img/g-visit.jpg" alt="敬東科技產學訪視合影" width="480" height="640" loading="lazy"><figcaption>敬東科技產學訪視</figcaption></figure>
-   <figure class="w"><img src="img/life-intl.jpg" alt="蔡淑瑤教授與國際學生手持發酵樣品合影" width="900" height="600" loading="lazy"><figcaption>國際學生交流</figcaption></figure>
-   <figure class="w"><img src="img/life-visit.jpg" alt="生物科技系師生產業參訪團體合影" width="900" height="600" loading="lazy"><figcaption>產業參訪</figcaption></figure>
+   <figure class="w"><img src="img/life-meal.jpg" alt="實驗室師生聚餐合影" width="900" height="600" loading="lazy" decoding="async"><figcaption>實驗室聚餐</figcaption></figure>
+   <figure><img src="img/life-incubator.jpg" alt="學生在培養箱前觀察發酵三角瓶" width="480" height="640" loading="lazy" decoding="async"><figcaption>觀察發酵培養</figcaption></figure>
+   <figure><img src="img/life-grad.jpg" alt="蔡淑瑤教授與兩位畢業生合影" width="480" height="640" loading="lazy" decoding="async"><figcaption>畢業典禮</figcaption></figure>
+   <figure><img src="img/life-poster2.jpg" alt="蔡淑瑤教授在研討會海報前" width="480" height="640" loading="lazy" decoding="async"><figcaption>研討會海報發表</figcaption></figure>
+   <figure><img src="img/team-isnff.jpg" alt="蔡淑瑤教授與學生在 ISNFF 2026 海報前合影" width="600" height="800" loading="lazy" decoding="async"><figcaption>ISNFF 2026・馬來西亞</figcaption></figure>
+   <figure class="w"><img src="img/life-talk.jpg" alt="師生在社區健康講座後合影" width="720" height="480" loading="lazy" decoding="async"><figcaption>社區健康講座</figcaption></figure>
+   <figure class="w"><img src="img/team-office.jpg" alt="蔡淑瑤教授與兩位學生在研究室門口合影" width="800" height="600" loading="lazy" decoding="async"><figcaption>師生合影</figcaption></figure>
+   <figure><img src="img/g-visit.jpg" alt="敬東科技產學訪視合影" width="480" height="640" loading="lazy" decoding="async"><figcaption>敬東科技產學訪視</figcaption></figure>
+   <figure class="w"><img src="img/life-intl.jpg" alt="蔡淑瑤教授與國際學生手持發酵樣品合影" width="900" height="600" loading="lazy" decoding="async"><figcaption>國際學生交流</figcaption></figure>
+   <figure class="w"><img src="img/life-visit.jpg" alt="生物科技系師生產業參訪團體合影" width="900" height="600" loading="lazy" decoding="async"><figcaption>產業參訪</figcaption></figure>
    <a class="tile" href="#contact"><b>歡迎加入</b><span>專題生・碩士生・國際學生・產學合作</span><em>聯絡我們 →</em></a>
   </div>
  </div>
@@ -727,6 +746,14 @@ if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduc
   el.textContent='0';requestAnimationFrame(step)}),{threshold:.6});
  nums.forEach(el=>co.observe(el));
 }
+
+/* v20 refinements: reading progress, header shadow, back-to-top, nav scroll hint */
+(()=>{const pg=document.querySelector('.prog'),hd=document.querySelector('header.mast'),tt=document.querySelector('.totop'),nv=document.querySelector('.mast nav');
+ let tk=false;const upd=()=>{tk=false;const h=document.documentElement,y=h.scrollTop||(document.body||{}).scrollTop,m=h.scrollHeight-h.clientHeight;
+  if(pg)pg.style.transform='scaleX('+(m>0?Math.min(1,y/m):0)+')';if(hd)hd.classList.toggle('sc',y>8);if(tt)tt.classList.toggle('on',y>900)};
+ window.addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(upd)}},{passive:true});upd();
+ if(nv){const nh=()=>nv.classList.toggle('more',nv.scrollWidth-nv.clientWidth-nv.scrollLeft>6);nv.addEventListener('scroll',nh,{passive:true});window.addEventListener('resize',nh);nh()}
+})();
 }
 </script>
 </body>
