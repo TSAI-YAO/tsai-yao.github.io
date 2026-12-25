@@ -415,6 +415,11 @@ header.mast.sc{box-shadow:0 6px 20px rgba(16,48,42,.08)}
 .colpage .pback:last-child{margin-top:var(--s5)}
 @media(max-width:1000px){.colgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.colgrid{grid-template-columns:1fr}.pbody{font-size:16.5px}}
+
+.pc-img{position:relative;display:block}.pc-img img{display:block}
+.pc-cap,.pcover figcaption{position:absolute;left:0;bottom:0;max-width:100%;padding:6px 12px;background:rgba(14,26,22,.72);color:#fff;font-size:12.5px;line-height:1.5;font-style:normal;letter-spacing:.02em}
+.pc-cap em,.pcover figcaption em{font-style:italic}
+.pcover{position:relative}.pcover img{display:block}
 </style>
 </head>
 <body>
@@ -425,7 +430,7 @@ header.mast.sc{box-shadow:0 6px 20px rgba(16,48,42,.08)}
 <header class="mast"><div class="wrap">
  <a class="who" href="#top" aria-label="蔡淑瑤 回到頁首"><span class="dot" aria-hidden="true"></span>蔡淑瑤<em lang="en">Shu-Yao Tsai Lab</em></a>
  <nav aria-label="主選單">
-  <a href="#about">簡介</a><a href="#story">研究故事</a><a href="#themes-sec">研究主題</a><a href="#pubs">著作</a><a href="#grants">計畫產學</a><a href="#lab">實驗室</a><a href="#teaching">教學</a><a href="#contact">聯絡</a>
+  <a href="#about">簡介</a><a href="#story">研究故事</a><a href="#themes-sec">研究主題</a><a href="#pubs">著作</a><a href="#grants">計畫產學</a><a href="#lab">實驗室</a><a href="#teaching">教學</a><a href="#column">專欄</a><a href="#contact">聯絡</a>
  </nav>
  <a class="lang" href="en/index.html" lang="en" hreflang="en">EN</a>
 </div></header>
@@ -687,6 +692,13 @@ header.mast.sc{box-shadow:0 6px 20px rgba(16,48,42,.08)}
  </div>
 </section>
 
+<section class="sec" id="column">
+ <div class="wrap">
+  <header class="sh"><span class="idx">VIII</span><div><h2>專欄文章</h2><p>Column</p></div><p class="sh-note">讀到值得分享的研究，用幾段話說清楚它在講什麼、跟我們的工作有什麼關係。</p></header>
+  <div class="colgrid"><a class="pcard" href="column/oyster-mushroom-memory.html"><span class="pc-img"><img src="img/myc-king.jpg" alt="杏鮑菇子實體" loading="lazy" decoding="async"><em class="pc-cap">照片為杏鮑菇（<em>Pleurotus eryngii</em>），非本研究使用的秀珍菇</em></span><span class="pc-body"><time datetime="2026-12-25">2026.12.25</time><b>論文分享：秀珍菇飲食介入與長者認知（OYSCOG 試驗）</b><span>Cha 等人 2026 年發表於 Food &amp; Function 的 12 週雙盲隨機對照試驗摘要。</span></span></a></div>
+  <p class="colall"><a href="column/">全部文章 →</a></p>
+ </div>
+</section>
 <section class="contact" id="contact">
  <div class="wrap">
   <p class="eyebrow">聯絡　Contact</p>
